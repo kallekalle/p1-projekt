@@ -6,7 +6,7 @@ void accept_or_reject (child_t prop_child, child_t lowest_rank_child, institutio
         prop_child.assigned = institution.index;
         institution.assigned_count++;
     }
-    else if (prop_child.rank > lowest_rank_child.rank){
+    else if (institution.capacity - institution.assigned_count == 0 && prop_child.rank > lowest_rank_child.rank){
         // Unassign the lowest ranked child and assign proposing child instead
         lowest_rank_child.assigned = -1;
         prop_child.assigned = institution.index;
@@ -14,3 +14,6 @@ void accept_or_reject (child_t prop_child, child_t lowest_rank_child, institutio
        // Don't do anything - Rejecting proposing child
     }
 }
+
+
+
