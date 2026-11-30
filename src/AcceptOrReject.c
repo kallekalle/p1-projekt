@@ -14,6 +14,3 @@ void accept_or_reject (child_t prop_child, child_t lowest_rank_child, institutio
        // Don't do anything - Rejecting proposing child
     }
 }
-
-
-

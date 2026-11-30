@@ -5,5 +5,5 @@ add_executable(main main.c
         print_child.c
         read_child_from_file.c
         # institution_sorting_list.c
-        # daa.c
+        # AcceptOrReject.c
         )
