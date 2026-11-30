@@ -1,7 +1,11 @@
 #include "main_header.h"
 
 child_t read_child_from_file(FILE *f) {
-    child_t child;
+    child_t children[MAX_NUMBER_OF_CHILDREN];
+    /* Todo: Lave et array af børn (vores struct) som alle værdier fra filen bliver skrevet ind i,
+     * ved hjælp af et for loop. Vi skal bruge malloc til dette array, så det kan bruges udenfor
+     * denne funktion.
+     */
     char line[1024];
 
     /* Checks if the next line in children.tsv is NULL - if it is,
