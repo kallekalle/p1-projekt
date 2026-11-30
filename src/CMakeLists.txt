@@ -7,6 +7,7 @@ add_executable(main main.c
         pointsystem.c
         daa.c
         all_assigned.c
+        versus_lowest_rank.c
         # institution_sorting_list.c
         # accept_or_reject.c
         )

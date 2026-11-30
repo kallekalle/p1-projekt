@@ -36,7 +36,7 @@ typedef struct
     int specialneeds; // True/1 or false/0 - doesn't say "how" special needs
     int application_date;
     int assigned;
-    int point;
+    int points;
 } child_t;
 
 typedef struct
@@ -48,7 +48,7 @@ typedef struct
     int assigned_count;
     int number_of_ranked;
     int number_of_applicants;
-    child_t points[NUMBER_OF_CHILDREN];   // How many points each child gets
+    child_t point[NUMBER_OF_CHILDREN];   // How many points each child gets
     child_t ranking[NUMBER_OF_CHILDREN]; // This is the institution priority list of the children
     // child_t tentative_array[MAX_CAPACITY]
 } institution_t;
@@ -60,5 +60,6 @@ FILE *file_choice();
 child_t read_child_from_file(FILE *f);
 void print_child(child_t child);
 void institution_list_child(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
+int versus_lowest_rank(child_t prop_child, institution_t institution);
 
 #endif // P1_PROJEKT_HEADERFILE_H
