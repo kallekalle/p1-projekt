@@ -55,7 +55,7 @@ typedef struct
 
 /* Function prototypes below here */
 child_t tiebreaker(child_t child1, child_t child2);
-void accept_or_reject(child_t child, child_t lowestrankedchild, institution_t institution);
+void accept_or_reject (child_t prop_child, institution_t institution);
 FILE *file_choice();
 child_t read_child_from_file(FILE *f);
 void print_child(child_t child);
