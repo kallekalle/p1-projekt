@@ -4,6 +4,7 @@ add_executable(main main.c
         file_choice.c
         print_child.c
         read_child_from_file.c
+        pointsystem.c
         # institution_sorting_list.c
         # daa.c
         )
