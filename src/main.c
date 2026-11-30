@@ -1,27 +1,25 @@
 #include "main_header.h"
 
-int main(void)
-{
+int main(void) {
     FILE *input_file = file_choice();
 
     char header[1024];
     // Checks if the headers are readable - exits if not
-    if (fgets(header, sizeof header, input_file) == NULL)
-    {
+    if (fgets(header, sizeof header, input_file) == NULL) {
         fprintf(stderr, "Kunne ikke læse overskriften\n");
         fclose(input_file);
         return EXIT_FAILURE;
     }
 
-    child_t input_child = read_child_from_file(input_file);
-    child_t another_child = read_child_from_file(input_file);
+    printf("Name\tCPR-number\tSibling institution index (-1 = none)\tPreferences 1-5\tSpecial needs (true or false)\tApplication date "
+           "(DDMMYYYY)\n");
+
+    // Prints the first 10 children to test that it works
+    for (int i = 0; i < 10; i++) {
+        child_t input_child = read_child_from_file(input_file);
+        print_child(input_child);
+    }
 
     fclose(input_file);
-
-    printf("Name\tCPR-number\tSibling institution index (-1 = none)\tPreferences 1-5\tSpecial needs (true or false)\tApplication date (YYYYMMDD)\n");
-
-    print_child(input_child);
-    print_child(another_child);
-
     return 0;
 }
