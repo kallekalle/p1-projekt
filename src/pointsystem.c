@@ -18,7 +18,7 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
                     }
 
                     //her skal koden med tid siden ansøgt være(point)
-                    child[j].points = point;
+                    institutions[i].child[j].points = point;
                     institutions[i].point[applicant_count] = child[j];
                     applicant_count++;
                     break;
