@@ -54,6 +54,7 @@ typedef struct
 } institution_t;
 
 /* Function prototypes below here */
+int count_children(child_t child[]);
 child_t tiebreaker(child_t child1, child_t child2);
 void accept_or_reject (int number_of_children, child_t prop_child, institution_t institution);
 FILE *file_choice();
