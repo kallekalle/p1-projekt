@@ -13,7 +13,7 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
                     if (child[j].siblings==i) {
                         point += 5000;
                     }
-                    if (child[j].retarderet==1) {
+                    if (child[j].specialneeds==1) {
                         point +=10000;
                     }
 
