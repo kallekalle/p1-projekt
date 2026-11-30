@@ -55,11 +55,11 @@ typedef struct
 
 /* Function prototypes below here */
 child_t tiebreaker(child_t child1, child_t child2);
-void accept_or_reject (child_t prop_child, institution_t institution);
+void accept_or_reject (int number_of_children, child_t prop_child, institution_t institution);
 FILE *file_choice();
 child_t read_child_from_file(FILE *f);
 void print_child(child_t child);
 void institution_list_child(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
-int versus_lowest_rank(child_t prop_child, institution_t institution);
+int versus_lowest_rank(int number_of_children, child_t prop_child, institution_t institution);
 
 #endif // P1_PROJEKT_HEADERFILE_H

@@ -1,16 +1,16 @@
 #include "main_header.h"
 
-int versus_lowest_rank(child_t prop_child, institution_t institution) {
+int versus_lowest_rank(int number_of_children, child_t prop_child, institution_t institution) {
     unsigned int lowest_rank_child;
     unsigned int rank_prop_child;
-    for(int i = NUMBER_OF_CHILDREN; i == 0; i --) {
+    for(int i = number_of_children; i == 0; i --) {
         if (institution.ranking[i].assigned == institution.index) {
             lowest_rank_child = institution.ranking[i].points;
             break;
         }
         // No child is found, should not be possible
     }
-    for (int j = NUMBER_OF_CHILDREN; j == 0; j --) {
+    for (int j = number_of_children; j == 0; j --) {
         if (prop_child.cpr == institution.ranking[j].cpr) {
             rank_prop_child = institution.ranking[j].points;
         }
