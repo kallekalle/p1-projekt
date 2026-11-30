@@ -32,11 +32,11 @@ typedef struct
     char cpr[MAX_ID_PLUS_TWO]; // 10 cifre + '\0'. char frem for int, fordi evt. foranstillede nuller (fx 060403-3123) skal medtages. hvis man indlæser det som en int, så forsvinder de.
     int siblings;              // Institution index, or -1 if the child has no siblings in an institution.
     int preferences[MAX_PREFERENCES];
-    int next_choice;
+    int next_choice; // Count of how many of their preferences they already have applied to. Will always start at 0.
     int specialneeds; // True/1 or false/0 - doesn't say "how" special needs
     int application_date;
     int assigned;
-    int point;
+    int points;
 } child_t;
 
 typedef struct
@@ -50,6 +50,7 @@ typedef struct
     int number_of_applicants;
     child_t point[NUMBER_OF_CHILDREN];   // How many points each child gets
     child_t ranking[NUMBER_OF_CHILDREN]; // This is the institution priority list of the children
+    // child_t tentative_array[MAX_CAPACITY]
 } institution_t;
 
 /* Function prototypes below here */
@@ -59,5 +60,6 @@ FILE *file_choice();
 child_t read_child_from_file(FILE *f);
 void print_child(child_t child);
 void institution_list_child(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
+int versus_lowest_rank(child_t prop_child, institution_t institution);
 
 #endif // P1_PROJEKT_HEADERFILE_H
