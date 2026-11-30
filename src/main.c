@@ -1,6 +1,10 @@
 #include "main_header.h"
 
 int main(void) {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
     FILE *input_file = file_choice();
 
     char header[1024];
