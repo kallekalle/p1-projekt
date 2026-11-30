@@ -1,6 +1,6 @@
 #include "main_header.h"
 
-void institution_list_child(institution_t institutions[], int number_of_institutions, const child_t child[], int number_of_children) {
+void institution_list_child(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children) {
     for (int k = 0; k < number_of_institutions; k++) {
         institutions[k].number_of_ranked = 0;
         // In the part below, child index 'i' gets copied in to institution 'i's
