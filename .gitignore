@@ -1,4 +1,5 @@
 # Cmake stuff
+/.idea/
 /src/.idea/
 .clang-format
 
