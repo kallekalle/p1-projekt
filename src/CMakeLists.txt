@@ -5,6 +5,8 @@ add_executable(main main.c
         print_child.c
         read_child_from_file.c
         pointsystem.c
+        daa.c
+        all_assigned.c
         # institution_sorting_list.c
-        # AcceptOrReject.c
+        # accept_or_reject.c
         )
