@@ -58,6 +58,7 @@ typedef struct
     child_assigned_t ranking[MAX_CHILDREN]; // Will contain CPR numbers, is the institution priority list of the children
     // child_t tentative_array[MAX_CAPACITY]
 } institution_t;
+
 /* Function prototypes below here */
 int count_children(child_t child[]);
 child_t tiebreaker(child_t child1, child_t child2);
