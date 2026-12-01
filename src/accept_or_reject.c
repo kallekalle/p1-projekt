@@ -1,23 +1,26 @@
 #include "main_header.h"
 
 void accept_or_reject (int number_of_children, child_t prop_child, institution_t institution) {
-    for(int i = number_of_children; i == 0; i --) {
-        if (institution.ranking[i] == institution.index) {
-            break;
-        }
-    
-        if (institution.capacity - institution.assigned_count > 0) {
-            // Assign proposing child to the institution via index
+    // if institution capacity - institution assigned count is higher than 0, then child is assigned.
+    if (institution.capacity - institution.assigned_count > 0) {
+        prop_child.assigned = institution.index;
+        institution.assigned_count ++;
+    } else if (institution.capacity - institution.assigned_count == 0) {
+        // if it is 0, then the child is compared to the lowest ranked child currently assigned
+        // if that function returns one value the child is assigned, if it returns another it is rejected.
+        if (versus_lowest_rank(prop_child, institution) == 0) {
             prop_child.assigned = institution.index;
-            institution.assigned_count++;
-        } else if (institution.capacity - institution.assigned_count == 0 && versus_lowest_rank(number_of_children, prop_child, institution) == 1) {
-            // Unassign the lowest ranked child and assign proposing child instead
-            institution.ranking[i] = -1;
-            prop_child.assigned = institution.index;
-            institution.ranking[i]++;
         } else {
-            // Reject the proposing child
-            prop_child.next_choice++;
+            // Proposing child is rejected
+            prop_child.next_choice ++;
         }
+    } else {
+        // Proposing child is rejected
+        prop_child.next_choice ++;
     }
+
+
+
+
+
 }

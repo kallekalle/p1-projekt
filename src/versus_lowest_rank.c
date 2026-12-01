@@ -1,11 +1,14 @@
 #include "main_header.h"
 
 int versus_lowest_rank(int number_of_children, child_t prop_child, institution_t institution) {
-    unsigned int lowest_rank_child;
-    unsigned int rank_prop_child;
-    for(int i = number_of_children; i == 0; i --) {
+    // int for placement of children in the ranking.
+    int rank_lowest_child;
+    int rank_prop_child;
+
+
+    for(int i = institution.assigned_count; i == 0; i --) {
         if (institution.ranking[i] == institution.index) {
-            lowest_rank_child = institution.ranking[i];
+
             break;
         }
         // No child is found, should not be possible
