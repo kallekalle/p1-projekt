@@ -27,7 +27,7 @@
 typedef struct
 {
     char name[MAX_NAME_LENGTH];
-    char cpr[MAX_ID_PLUS_TWO]; // 10 cifre + '\0'. char frem for int, fordi evt. foranstillede nuller (fx 060403-3123) skal medtages. hvis man indlæser det som en int, så forsvinder de.
+    int cpr; //Regner cifre og minusser med 10 og tilføjer antal 0'er
     int siblings;              // Institution index, or -1 if the child has no siblings in an institution.
     int preferences[MAX_PREFERENCES]; // Preferences listed from 0-4
     int points[MAX_PREFERENCES]; // Parallel array to preferences with points for each
@@ -36,6 +36,14 @@ typedef struct
     int application_date;
     int assigned; // Which institution the child is currently assigned to
 } child_t;
+
+
+
+typedef struct {
+    int cpr;
+    int points;
+    bool is_assigned;
+} child_assigned_t;
 
 typedef struct
 {
@@ -47,10 +55,9 @@ typedef struct
     int number_of_applicants;
     //child_t point[MAX_CHILDREN];   // How many points each child gets
     int applicants[MAX_CHILDREN];
-    char ranking[MAX_CHILDREN]; // Will contain CPR numbers, is the institution priority list of the children
+    child_assigned_t ranking[MAX_CHILDREN]; // Will contain CPR numbers, is the institution priority list of the children
     // child_t tentative_array[MAX_CAPACITY]
 } institution_t;
-
 /* Function prototypes below here */
 int count_children(child_t child[]);
 child_t tiebreaker(child_t child1, child_t child2);
