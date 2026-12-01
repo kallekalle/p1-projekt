@@ -5,20 +5,18 @@ int versus_lowest_rank(int number_of_children, child_t prop_child, institution_t
     int rank_lowest_child;
     int rank_prop_child;
 
-
-    for(int i = institution.assigned_count; i == 0; i --) {
-        if (institution.ranking[i] == institution.index) {
-
+    // Searches through ranking array from buttom to placement of proposing child
+    for (int i = institution.assigned_count; i == 0; i --) {
+        if (institution.ranking[i] == prop_child.cpr) {
+            rank_prop_child =  i;
             break;
         }
-        // No child is found, should not be possible
+        // Else should not be possible, as the child has been ranked by the institution.
     }
-    // for (int j = number_of_children; j == 0; j --) {
-    //     if (prop_child.cpr == institution.ranking[j]) {
-    //         rank_prop_child = institution.ranking[j];
-    //     }
-    // }
-    if (rank_prop_child > lowest_rank_child) {
+
+    for (int i) 
+
+    if (rank_prop_child > rank_lowest_child) {
         // Proposing child is ranked highest
         return 1;
     } else {
