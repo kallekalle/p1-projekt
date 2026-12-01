@@ -47,7 +47,7 @@ typedef struct
     int number_of_applicants;
     //child_t point[MAX_CHILDREN];   // How many points each child gets
     int applicants[MAX_CHILDREN];
-    int ranking[MAX_CHILDREN]; // Will contain CPR numbers, is the institution priority list of the children
+    char ranking[MAX_CHILDREN]; // Will contain CPR numbers, is the institution priority list of the children
     // child_t tentative_array[MAX_CAPACITY]
 } institution_t;
 
