@@ -8,7 +8,8 @@ void institution_list_child(institution_t institutions[], int number_of_institut
         for (int i = 0; i < number_of_children; i++) {
             int r = currently_ranked;
             int temp_rank;
-            institutions[k].ranking[r] = child[i];
+
+            institutions[k].ranking[r] = child[i].cpr;
             currently_ranked++;
         }
         for (int round = 0; round < currently_ranked - 1; round++) {
