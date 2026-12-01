@@ -33,8 +33,8 @@ typedef struct
     int next_choice; // Count of how many of their preferences they already have applied to. Will always start at 0.
     int specialneeds; // True/1 or false/0 - doesn't say "how" special needs
     int application_date;
-    int assigned;
-    int points[MAX_PREFERENCES];
+    int assigned; // Which institution the child is currently assigned to
+    int points[MAX_PREFERENCES]; // Don't know if this is necesarry
 } child_t;
 
 typedef struct
@@ -48,7 +48,7 @@ typedef struct
     int number_of_applicants;
     //child_t point[MAX_NUMBER_OF_CHILDREN];   // How many points each child gets
     int applicants[MAX_NUMBER_OF_CHILDREN];
-    child_t ranking[MAX_NUMBER_OF_CHILDREN]; // This is the institution priority list of the children
+    int ranking[MAX_NUMBER_OF_CHILDREN]; // Will contain CPR numbers, is the institution priority list of the children
     // child_t tentative_array[MAX_CAPACITY]
 } institution_t;
 
