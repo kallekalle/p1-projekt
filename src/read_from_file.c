@@ -1,7 +1,7 @@
 #include "main_header.h"
 
-void read_from_file(FILE *f) {
-    child_t children[MAX_NUMBER_OF_CHILDREN];
+void read_from_file(FILE *f, child_t children[]) {
+
     /* Todo: Lave et array af børn (vores struct) som alle værdier fra filen bliver skrevet ind i,
      * ved hjælp af et for loop. Vi skal bruge malloc til dette array, så det kan bruges udenfor
      * denne funktion.
@@ -16,12 +16,9 @@ void read_from_file(FILE *f) {
      * directly on 'line' thereafter, and assign the data to the other
      * variables.
      */
-    int number_of_children = count_children(children);
-    for (int i = 0; i < number_of_children; i++) {
-        if (fgets(line, sizeof line, f) == NULL) {
-            printf("Could not read next row in children.tsv\n");
-            exit(EXIT_FAILURE);
-        }
+    for (int i = 0; i < MAX_NUMBER_OF_CHILDREN; i++) {
+        fgets(line, sizeof line, f);
+
         int fields = sscanf(line,
                             "%63[^\t\r\n]%*1[\t]%10[0-9]%*1[\t]%d%*1[\t]"
                             "%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d",
