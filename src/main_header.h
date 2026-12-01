@@ -10,6 +10,7 @@
 #define MAX_PREFERENCES 5
 #define MAX_ID_PLUS_TWO 12
 #define MAX_NUMBER_OF_CHILDREN 1000 // It needs to be loaded from the file.
+#define MAX_INSTITUTIONS 100
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -33,7 +34,7 @@ typedef struct
     int specialneeds; // True/1 or false/0 - doesn't say "how" special needs
     int application_date;
     int assigned;
-    int points;
+    int points[MAX_PREFERENCES];
 } child_t;
 
 typedef struct
@@ -45,7 +46,8 @@ typedef struct
     int assigned_count;
     int number_of_ranked;
     int number_of_applicants;
-    child_t point[MAX_NUMBER_OF_CHILDREN];   // How many points each child gets
+    //child_t point[MAX_NUMBER_OF_CHILDREN];   // How many points each child gets
+    int applicants[MAX_NUMBER_OF_CHILDREN];
     child_t ranking[MAX_NUMBER_OF_CHILDREN]; // This is the institution priority list of the children
     // child_t tentative_array[MAX_CAPACITY]
 } institution_t;

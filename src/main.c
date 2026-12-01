@@ -23,6 +23,7 @@ int main(void) {
         child_t input_child = read_child_from_file(input_file);
         print_child(input_child);
     }
+    printf("%d", )
 
     fclose(input_file);
     return 0;
