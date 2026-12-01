@@ -9,7 +9,7 @@
 #define MAX_CAPACITY 200
 #define MAX_PREFERENCES 5
 #define MAX_ID_PLUS_TWO 12
-#define MAX_NUMBER_OF_CHILDREN 1000 // It needs to be loaded from the file.
+#define MAX_CHILDREN 1000 // It needs to be loaded from the file.
 #define MAX_INSTITUTIONS 100
 
 #include <stdlib.h>
@@ -45,9 +45,9 @@ typedef struct
     int assigned[MAX_CAPACITY];
     int assigned_count;
     int number_of_applicants;
-    //child_t point[MAX_NUMBER_OF_CHILDREN];   // How many points each child gets
-    int applicants[MAX_NUMBER_OF_CHILDREN];
-    int ranking[MAX_NUMBER_OF_CHILDREN]; // Will contain CPR numbers, is the institution priority list of the children
+    //child_t point[MAX_CHILDREN];   // How many points each child gets
+    int applicants[MAX_CHILDREN];
+    int ranking[MAX_CHILDREN]; // Will contain CPR numbers, is the institution priority list of the children
     // child_t tentative_array[MAX_CAPACITY]
 } institution_t;
 
@@ -56,7 +56,7 @@ int count_children(child_t child[]);
 child_t tiebreaker(child_t child1, child_t child2);
 void accept_or_reject (int number_of_children, child_t prop_child, institution_t institution);
 FILE *file_choice();
-void read_from_file(FILE *f, child_t children[]);
+void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[]);
 void print_child(child_t child);
 void institution_list_child(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
 int versus_lowest_rank(int number_of_children, child_t prop_child, institution_t institution);

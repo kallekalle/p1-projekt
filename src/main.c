@@ -5,17 +5,19 @@ int main(void) {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 #endif
-    FILE *input_file = file_choice();
+    FILE *input_file_children = file_choice();
+    FILE *input_file_institutions = fopen("institutions.tsv", "r");
 
     char header[1024];
     // Checks if the headers are readable - exits if not
-    if (fgets(header, sizeof header, input_file) == NULL) {
+    if (fgets(header, sizeof header, input_file_children) == NULL) {
         fprintf(stderr, "Could not read the header\n");
-        fclose(input_file);
+        fclose(input_file_children);
         return EXIT_FAILURE;
     }
-    child_t children[MAX_NUMBER_OF_CHILDREN];
-    read_from_file(input_file, children);
+    child_t children[MAX_CHILDREN];
+    institution_t institutions[MAX_INSTITUTIONS];
+    read_from_file(input_file_children, input_file_institutions, children, institutions);
 
     // Test line:
     printf("%s\n", children[49].name);
@@ -31,6 +33,7 @@ int main(void) {
     // }
     // printf("%d", );
 
-    fclose(input_file);
+    fclose(input_file_children);
+    fclose(input_file_institutions);
     return 0;
 }
