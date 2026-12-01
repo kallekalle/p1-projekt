@@ -3,7 +3,7 @@ add_executable(main main.c
         tiebreaker.c
         file_choice.c
         print_child.c
-        read_child_from_file.c
+        read_from_file.c
         # pointsystem.c
         count_children.c
         # daa.c

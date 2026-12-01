@@ -18,12 +18,13 @@ int main(void) {
     printf("Name\tCPR-number\tSibling institution index (-1 = none)\tPreferences 1-5\tSpecial needs (true or false)\tApplication date "
            "(DDMMYYYY)\n");
 
+    read_from_file(input_file);
     // Prints the first 10 children to test that it works
-    for (int i = 0; i < 10; i++) {
-        child_t input_child = read_child_from_file(input_file);
-        print_child(input_child);
-    }
-    printf("%d", )
+    // for (int i = 0; i < 10; i++) {
+    //     read_from_file(input_file);
+    //     print_child(input_child);
+    // }
+    // printf("%d", );
 
     fclose(input_file);
     return 0;

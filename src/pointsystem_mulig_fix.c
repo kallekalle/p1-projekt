@@ -30,7 +30,7 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
                 }
             }
         }
-        institutions[i].number_of_applicants = applicant_count;
+        institutions[i].number_of_ranked = applicant_count;
     }
 
 

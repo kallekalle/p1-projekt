@@ -29,12 +29,12 @@ typedef struct
     char name[MAX_NAME_LENGTH];
     char cpr[MAX_ID_PLUS_TWO]; // 10 cifre + '\0'. char frem for int, fordi evt. foranstillede nuller (fx 060403-3123) skal medtages. hvis man indlæser det som en int, så forsvinder de.
     int siblings;              // Institution index, or -1 if the child has no siblings in an institution.
-    int preferences[MAX_PREFERENCES];
+    int preferences[MAX_PREFERENCES]; // Preferences listed from 0-4
+    int points[MAX_PREFERENCES]; // Parallel array to preferences with points for each
     int next_choice; // Count of how many of their preferences they already have applied to. Will always start at 0.
     int specialneeds; // True/1 or false/0 - doesn't say "how" special needs
     int application_date;
     int assigned; // Which institution the child is currently assigned to
-    int points[MAX_PREFERENCES]; // Don't know if this is necesarry
 } child_t;
 
 typedef struct
@@ -44,7 +44,6 @@ typedef struct
     int capacity;
     int assigned[MAX_CAPACITY];
     int assigned_count;
-    int number_of_ranked;
     int number_of_applicants;
     //child_t point[MAX_NUMBER_OF_CHILDREN];   // How many points each child gets
     int applicants[MAX_NUMBER_OF_CHILDREN];
@@ -57,7 +56,7 @@ int count_children(child_t child[]);
 child_t tiebreaker(child_t child1, child_t child2);
 void accept_or_reject (int number_of_children, child_t prop_child, institution_t institution);
 FILE *file_choice();
-child_t read_child_from_file(FILE *f);
+void read_from_file(FILE *f);
 void print_child(child_t child);
 void institution_list_child(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
 int versus_lowest_rank(int number_of_children, child_t prop_child, institution_t institution);

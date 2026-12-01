@@ -2,17 +2,17 @@
 
 void institution_list_child(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children) {
     for (int k = 0; k < number_of_institutions; k++) {
-        institutions[k].number_of_ranked = 0;
+        int currently_ranked = 0;
         // In the part below, child index 'i' gets copied in to institution 'i's
         // list
         for (int i = 0; i < number_of_children; i++) {
-            int r = institutions[k].number_of_ranked;
-
+            int r = currently_ranked;
+            int temp_rank;
             institutions[k].ranking[r] = child[i];
-            institutions[k].number_of_ranked++;
+            currently_ranked++;
         }
-        for (int round = 0; round < institutions[k].number_of_ranked - 1; round++) {
-            for (int a = 0; a < institutions[k].number_of_ranked - 1 - round; a++) {
+        for (int round = 0; round < currently_ranked - 1; round++) {
+            for (int a = 0; a < currently_ranked - 1 - round; a++) {
                 int b = a + 1;
 
                 if (institutions[k].ranking[b].point > institutions[k].ranking[a].point) {
