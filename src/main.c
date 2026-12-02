@@ -65,15 +65,7 @@ int main(void) {
     */
     // Make loop with accept_or_reject with rounds that check for all not_assigned does their next choice match the round +1
     while (all_assigned(children, institutions, number_of_children, number_of_institutions) == false) {
-    int i = 0;
-        while (i < number_of_institutions) {
-            int j = 0;
-            while (j < number_of_children) {
-                accept_or_reject(children[j], institutions[i]) {
 
-                }
-            }
-        }
     }
 
 
