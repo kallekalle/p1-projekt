@@ -62,7 +62,7 @@ typedef struct
 
 /* Function prototypes below here */
 int count_children(child_t child[]);
-child_t tiebreaker(child_t child1, child_t child2);
+child_t tiebreaker(child_assigned_t child1, child_assigned_t child2);
 void accept_or_reject (int number_of_children, child_t prop_child, institution_t institution);
 FILE *file_choice();
 void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[]);
