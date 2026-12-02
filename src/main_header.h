@@ -50,7 +50,7 @@ typedef struct
     int index;
     char name[MAX_NAME_LENGTH];
     int capacity;
-    int assigned[MAX_CAPACITY];
+    int assigned[MAX_CAPACITY]; // Can be removed as children are stored in ranking with a is_assigned boolean
     int assigned_count;
     int number_of_applicants;
     //child_t point[MAX_CHILDREN];   // How many points each child gets
