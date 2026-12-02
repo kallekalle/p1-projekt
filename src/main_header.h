@@ -33,7 +33,7 @@ typedef struct
     int points[MAX_PREFERENCES]; // Parallel array to preferences with points for each
     int next_choice; // Count of how many of their preferences they already have applied to. Will always start at 0.
     int specialneeds; // True/1 or false/0 - doesn't say "how" special needs
-    char application_date;
+    int application_date;
     int assigned; // Which institution the child is currently assigned to
 } child_t;
 
