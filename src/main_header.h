@@ -27,7 +27,7 @@
 typedef struct
 {
     char name[MAX_NAME_LENGTH];
-    long long cpr; //Regner cifre og minusser med 10 og tilføjer antal 0'er
+    long int cpr; //Regner cifre og minusser med 10 og tilføjer antal 0'er
     int siblings;              // Institution index, or -1 if the child has no siblings in an institution.
     int preferences[MAX_PREFERENCES]; // Preferences listed from 0-4
     int points[MAX_PREFERENCES]; // Parallel array to preferences with points for each
@@ -40,7 +40,7 @@ typedef struct
 
 
 typedef struct {
-    int cpr;
+    long int cpr;
     int points;
     bool is_assigned;
 } child_assigned_t;
