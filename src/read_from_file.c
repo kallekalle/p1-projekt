@@ -47,9 +47,4 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
         //     exit(EXIT_FAILURE);
         // }
     }
-
-    // sidste test
-    printf("SIDSTE TEST: hugo nguyens cpr nr %s \n\n", children[33].cpr);
-
-
 }
