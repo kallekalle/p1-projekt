@@ -27,7 +27,7 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
                             &children[i].preferences[1], &children[i].preferences[2], &children[i].preferences[3],
                             &children[i].preferences[4], &children[i].specialneeds, &children[i].application_date);
         // Test print:
-        printf("%d %lld\n", i, children[i].cpr);
+        printf("%d %010lld\n", i, children[i].cpr);
         if (fields != 10) {
             fprintf(stderr, "Could not read all fields for the child\n");
             exit(EXIT_FAILURE);
