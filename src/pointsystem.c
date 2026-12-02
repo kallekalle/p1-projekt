@@ -16,10 +16,10 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
                 {
                     institutions[i].number_of_applicants++; // The institutions number of applicants go up
                 if (child[j].specialneeds == 1) // Children with special needs get points
-                    child[j].points[k] += 10000;
+                    institutions[i].child_with_points[j].points += 10000;
                 if (child[j].siblings == i) // Children with siblings get points
-                    child[j].points[k] += 5000;
-                child[j].points[k] += number_of_days(child[j].application_date); /* Here we call number of days, to get
+                    institutions[i].child_with_points[j].points += 5000;
+                institutions[i].child_with_points[j].points += number_of_days(child[j].application_date); /* Here we call number of days, to get
                 a return value meant to be the number of days passed since their application. */
                 }
                 k++;
