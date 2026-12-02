@@ -56,8 +56,10 @@ typedef struct
     //child_t point[MAX_CHILDREN];   // How many points each child gets
     int applicants[MAX_CHILDREN];
     child_assigned_t ranking[MAX_CHILDREN]; // Will contain CPR numbers, is the institution priority list of the children
+    child_assigned_t child_with_points[MAX_CHILDREN];
     // child_t tentative_array[MAX_CAPACITY]
 } institution_t;
+
 /* Function prototypes below here */
 int count_children(FILE *fc);
 child_t tiebreaker(child_t child1, child_t child2);
