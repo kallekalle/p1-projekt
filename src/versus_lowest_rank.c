@@ -8,7 +8,7 @@ bool versus_lowest_rank(int rank_array_length, child_t prop_child, institution_t
     // Searches through ranking array from buttom to placement of proposing child
     for (int i = rank_array_length; i == 0; i --) {
         if (institution.ranking[i].cpr == prop_child.cpr) {
-            rank_prop_child =  i;
+            rank_prop_child = i;
             break;
         }
         // Else should not be possible, as the child has been ranked by the institution.
