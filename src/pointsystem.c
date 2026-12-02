@@ -10,19 +10,21 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
     while(i < number_of_institutions) {
         // For each child, we need to run once for each of their preferences
         j = 0;
+        int current_child = 0;
         while(j < number_of_children){
             // For each preference we add points
             k = 0;
             while(k < MAX_PREFERENCES) {
                 if (child[j].preferences[k] == i) // We check if the institution matches one of the childs prefs
-                { institutions[i].child_with_points[j].cpr = child[j].cpr;
+                { institutions[i].child_with_points[current_child].cpr = child[j].cpr;
                     institutions[i].number_of_applicants++; // The institutions number of applicants go up
                 if (child[j].specialneeds == 1) // Children with special needs get points
-                    institutions[i].child_with_points[j].points += 10000;
+                    institutions[i].child_with_points[current_child].points += 10000;
                 if (child[j].siblings == i) // Children with siblings get points
-                    institutions[i].child_with_points[j].points += 5000;
-                institutions[i].child_with_points[j].points += number_of_days(child[j].application_date); /* Here we call number of days, to get
+                    institutions[i].child_with_points[current_child].points += 5000;
+                institutions[i].child_with_points[current_child].points += number_of_days(child[j].application_date); /* Here we call number of days, to get
                 a return value meant to be the number of days passed since their application. */
+                    current_child++;
                 }
                 k++;
             }
