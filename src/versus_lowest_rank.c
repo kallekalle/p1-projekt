@@ -22,6 +22,8 @@ bool versus_lowest_rank(child_t prop_child, institution_t institution) {
 
     if (rank_prop_child < rank_lowest_child) {
         // Proposing child is ranked highest and thereby the lowest placement in the array
+        // Change lowest ranked child is_assigned to false
+        institution.ranking[rank_lowest_child].is_assigned = false;
         return true;
     } else {
         // Proposing child is ranked lowest

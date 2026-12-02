@@ -11,7 +11,6 @@ void accept_or_reject (child_t prop_child, institution_t institution) {
             if (institution.ranking[i].cpr == prop_child.cpr) {
                 institution.ranking[i].is_assigned = true;
             }
-
         }
         // If current capacity is 0, then the child is compared to the lowest ranked child currently assigned
     } else if (institution.capacity - institution.assigned_count == 0 && versus_lowest_rank(prop_child, institution) == true) {
@@ -23,13 +22,14 @@ void accept_or_reject (child_t prop_child, institution_t institution) {
                 institution.ranking[i].is_assigned = true;
             }
         }
-        for (int i = institution.number_of_applicants - 1; i == 0; i--) {
-            if (institution.ranking[i].is_assigned == 1) {
-                institution.ranking[i].is_assigned = false;
-            }
-        }
     } else {
         // Proposing child is rejected
         prop_child.next_choice ++;
     }
 }
+
+
+
+
+
+
