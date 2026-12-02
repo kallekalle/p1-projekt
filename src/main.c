@@ -53,8 +53,13 @@ int main(void) {
     }
 
     // Call sorting function
-
-
+    institution_list_child(institutions, number_of_institutions, number_of_children);
+    for (int i = 0; i < number_of_institutions; i++) {
+        printf("\n\n%s\n", institutions[i].name);
+        for (int j = 0; j < institutions[i].number_of_applicants; j++) {
+            printf("%010lld %d\n", institutions[i].ranking[j].cpr, institutions[i].ranking[j].points);
+        }
+    }
     // Make loop with accept_or_reject with rounds that check for all not_assigned does their next choice match the round +1
 
     // Call functions for print_output at the end of each round
