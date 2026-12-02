@@ -5,11 +5,10 @@ void institution_list_child(institution_t institutions[], int number_of_institut
         int currently_ranked = 0;
         // In the part below, child index 'i' gets copied in to institution 'i's
         // list
-        for (int i = 0; i < number_of_children; i++) {
-            int r = currently_ranked;
-            int temp_rank;
+        for (int i = 0; i < institutions[k].number_of_applicants; i++) {
 
-            institutions[k].ranking[r].cpr = children[i].cpr;
+            institutions[k].ranking[currently_ranked].cpr = institutions[k].child_with_points[i].cpr;
+            institutions[k].ranking[currently_ranked].points = institutions[k].child_with_points[i].points;
             currently_ranked++;
         }
         for (int round = 0; round < currently_ranked - 1; round++) {
