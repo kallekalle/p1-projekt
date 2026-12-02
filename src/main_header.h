@@ -27,7 +27,7 @@
 typedef struct
 {
     char name[MAX_NAME_LENGTH];
-    long int cpr; //Regner cifre og minusser med 10 og tilføjer antal 0'er
+    long long cpr; //Regner cifre og minusser med 10 og tilføjer antal 0'er
     int siblings;              // Institution index, or -1 if the child has no siblings in an institution.
     int preferences[MAX_PREFERENCES]; // Preferences listed from 0-4
     int points[MAX_PREFERENCES]; // Parallel array to preferences with points for each
@@ -40,7 +40,7 @@ typedef struct
 
 
 typedef struct {
-    long int cpr;
+    long long cpr;
     int points;
     bool is_assigned;
 } child_assigned_t;
@@ -61,6 +61,7 @@ typedef struct
 } institution_t;
 
 /* Function prototypes below here */
+
 bool tiebreaker();
 int count_children(FILE *fc);
 int count_institutions(FILE *fi);
@@ -70,5 +71,7 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
 void print_child(child_t child);
 void institution_list_child(institution_t institutions[], int number_of_institutions, child_assigned_t child[], int number_of_children);
 bool versus_lowest_rank(child_t prop_child, institution_t institution);
+void print_rounds_results(institution_t institutions[], int number_of_institutions);
+
 
 #endif // P1_PROJEKT_HEADERFILE_H
