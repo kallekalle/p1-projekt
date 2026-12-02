@@ -12,16 +12,15 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
         while(j < number_of_children){
             // For each preference we add points
             while(k < MAX_PREFERENCES) {
-                if (child[j].preferences[k] == i)
+                if (child[j].preferences[k] == i) // We check if the institution matches one of the childs prefs
                 {
-                    institutions[i].number_of_applicants++;
-                if (child[j].specialneeds == 1)
+                    institutions[i].number_of_applicants++; // The institutions number of applicants go up
+                if (child[j].specialneeds == 1) // Children with special needs get points
                     child[j].points[k] += 10000;
-                if (child[j].siblings == i)
+                if (child[j].siblings == i) // Children with siblings get points
                     child[j].points[k] += 5000;
                 child[j].points[k] += number_of_days(child[j].application_date); /* Here we call number of days, to get
                 a return value meant to be the number of days passed since their application. */
-                institutions[i].number_of_applicants++;
                 }
                 k++;
             }
@@ -33,20 +32,22 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
 // Function to calculate number of days since application date
 int number_of_days(int date) {
     time_t now = time(NULL); // Getting the current time
-    char date_string[11];
-    struct tm app_date = {0};
+    char date_string[11]; // Creating a char to hold the time
+    struct tm app_date = {0}; // Creating a time struct for the date
     int day, month, year;
-    sscanf(date_string, "%2d%2d%4d", &day, &month, &year);
+    sscanf(date_string, "%2d%2d%4d", &day, &month, &year); /* The application date made into
+    a day a month and a year*/
     time_t rawTime;
     time(&rawTime);
-    app_date = *localtime(&rawTime);
+    app_date = *localtime(&rawTime); // We convert it into our localtime
     app_date.tm_year = year - 1900;
     app_date.tm_mon = month - 1;
     app_date.tm_mday = day;
+    // We convert it into the time since 1900 to match with unix
 
+    time_t the_app_date = mktime(&app_date); // Converted into unix seconds
 
-    time_t the_app_date = mktime(&app_date);
+    time_t diff = now - the_app_date; // The difference between the day today, and the application date is found
 
-    printf("%lld", (long long)the_app_date);
-    return the_app_date / 86400;
+    return diff / 86400; // Unix seconds are converted into days, and returned as an int of days since app.
 }
