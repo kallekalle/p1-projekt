@@ -49,7 +49,7 @@ int main(void) {
         printf("loop is running\n");
         printf("%d\n", institutions[i].number_of_applicants);
         for (int j = 0; j < institutions[i].number_of_applicants; j++) {
-            printf("%010lld\n", institutions[i].child_with_points[j].cpr);
+            printf("%d\n", institutions[i].child_with_points[j].points);
         }
     }
 
