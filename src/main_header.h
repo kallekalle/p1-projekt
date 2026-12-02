@@ -69,7 +69,7 @@ void accept_or_reject (int number_of_children, child_t prop_child, institution_t
 FILE *file_choice();
 void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children);
 void print_child(child_t child);
-void institution_list_child(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
+void institution_list_child(institution_t institutions[], int number_of_institutions, child_assigned_t child[], int number_of_children);
 bool versus_lowest_rank(child_t prop_child, institution_t institution);
 
 #endif // P1_PROJEKT_HEADERFILE_H
