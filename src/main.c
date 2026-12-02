@@ -29,8 +29,8 @@ int main(void) {
         return EXIT_FAILURE;
     }
 
-    child_t children[number_of_children];
-    institution_t institutions[number_of_institutions];
+    static child_t children[MAX_CHILDREN];
+    static institution_t institutions[MAX_INSTITUTIONS];
 
     // Initiates the file reading with the selected child file and the institutions file, along with the children and institutions struct
     // and the given number of kids and institutions
@@ -46,12 +46,12 @@ int main(void) {
 
     point_system(institutions, number_of_institutions, children, number_of_children);
     for (int i = 0; i < number_of_institutions; i++) {
+        printf("loop is running\n");
+        printf("%d\n", institutions[i].number_of_applicants);
         for (int j = 0; j < institutions[i].number_of_applicants; j++) {
             printf("%010lld\n", institutions[i].child_with_points[j].cpr);
         }
     }
-
-    for (int i = 0; i < number_of_children; )
 
     return 0;
 }
