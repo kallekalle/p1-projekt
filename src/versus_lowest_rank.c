@@ -1,12 +1,12 @@
 #include "main_header.h"
 
-bool versus_lowest_rank(child_t prop_child, institution_t institution) {
+bool versus_lowest_rank(int rank_array_length, child_t prop_child, institution_t institution) {
     // int for placement of children in the ranking.
     int rank_lowest_child;
     int rank_prop_child;
 
     // Searches through ranking array from buttom to placement of proposing child
-    for (int i = institution.assigned_count; i == 0; i --) {
+    for (int i = rank_array_length; i == 0; i --) {
         if (institution.ranking[i].cpr == prop_child.cpr) {
             rank_prop_child =  i;
             break;
@@ -14,7 +14,7 @@ bool versus_lowest_rank(child_t prop_child, institution_t institution) {
         // Else should not be possible, as the child has been ranked by the institution.
     }
 
-    for (int i = institution.assigned_count; i == 0; i--) {
+    for (int i = rank_array_length; i == 0; i--) {
         if (institution.ranking[i].is_assigned == 1) {
             rank_lowest_child = i;
         }

@@ -61,15 +61,13 @@ typedef struct
 } institution_t;
 
 /* Function prototypes below here */
-
-int count_children(child_t child[]);
 bool tiebreaker();
 int count_children(FILE *fc);
-void accept_or_reject (int number_of_children, child_t prop_child, institution_t institution);
+void accept_or_reject (child_t prop_child, institution_t institution);
 FILE *file_choice();
 void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children);
 void print_child(child_t child);
 void institution_list_child(institution_t institutions[], int number_of_institutions, child_assigned_t child[], int number_of_children);
-bool versus_lowest_rank(child_t prop_child, institution_t institution);
+bool versus_lowest_rank(int rank_array_length, child_t prop_child, institution_t institution);
 
 #endif // P1_PROJEKT_HEADERFILE_H
