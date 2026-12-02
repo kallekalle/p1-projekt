@@ -1,10 +1,12 @@
 #include "main_header.h"
 
-int count_children(child_t child[]) {
+int count_children(FILE *fc) {
+    char line[1024];
     int count = 0;
 
-    while (count < MAX_CHILDREN && child[count].name[0] != '\0') {
+    while (fgets(line, sizeof line, fc) != NULL) {
         count++;
     }
+    count--;
     return count;
 }
