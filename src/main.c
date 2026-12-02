@@ -18,13 +18,12 @@ int main(void) {
     rewind(input_file_institutions);
 
     char header[1024]; // Checks if the headers are readable - exits if not
-    char header2[1024];
     if (fgets(header, sizeof header, input_file_children) == NULL) {
         fprintf(stderr, "Could not read the header in children dataset\n");
         fclose(input_file_children);
         return EXIT_FAILURE;
     }
-    if (fgets(header2, sizeof header2, input_file_institutions) == NULL) {
+    if (fgets(header, sizeof header, input_file_institutions) == NULL) {
         fprintf(stderr, "Could not read the header in institutions dataset\n");
         fclose(input_file_institutions);
         return EXIT_FAILURE;
