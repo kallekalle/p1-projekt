@@ -1,6 +1,6 @@
 #include "main_header.h"
 
-void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children) {
+void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children, int number_of_institutions) {
 
     /* Todo: Lave et array af børn (vores struct) som alle værdier fra filen bliver skrevet ind i,
      * ved hjælp af et for loop. Vi skal bruge malloc til dette array, så det kan bruges udenfor
@@ -21,24 +21,24 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
         fgets(line, sizeof line, fc);
 
         int fields = sscanf(line,
-                            "%63[^\t\r\n]%*1[\t]%10[0-9]%*1[\t]%d%*1[\t]"
-                            "%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d",
-                            children[i].name, children[i].cpr, &children[i].siblings, &children[i].preferences[0],
+                            "%63[^\t\r\n]%*1[\t]%10lld%*1[\t]%d%*1[\t]"
+                            "%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%s",
+                            children[i].name, &children[i].cpr, &children[i].siblings, &children[i].preferences[0],
                             &children[i].preferences[1], &children[i].preferences[2], &children[i].preferences[3],
                             &children[i].preferences[4], &children[i].specialneeds, &children[i].application_date);
         // Test print:
-        printf("%d %s\n", i, children[i].cpr);
+        printf("%d %lld\n", i, children[i].cpr);
         if (fields != 10) {
             fprintf(stderr, "Could not read all fields for the child\n");
             exit(EXIT_FAILURE);
         }
     }
 
-    for (int i = 0; i < MAX_INSTITUTIONS; i++) {
+    for (int i = 0; i < number_of_institutions; i++) {
         fgets(line2, sizeof line2, fi);
 
         int fields = sscanf(line2,
-                            "%d[^!0-9]%*1[\t]%63[^\t\r\n]%*1[\t]%d[^!0-9]",
+                            "%d%*1[\t]%63[^\t\r\n]%*1[\t]%d",
                             &institutions[i].index, institutions[i].name, &institutions[i].capacity);
         // Test print:
         printf("%d %d\n", i, institutions[i].index);
