@@ -53,5 +53,13 @@ int main(void) {
         }
     }
 
+    // Call sorting function
+
+
+    // Make loop with accept_or_reject with rounds that check for all not_assigned does their next choice match the round +1
+
+    // Call functions for print_output at the end of each round
+
+
     return 0;
 }
