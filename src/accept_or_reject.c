@@ -2,7 +2,7 @@
 
 void accept_or_reject (child_t prop_child, institution_t institution) {
     // Finding size of ranking array
-    int rank_array_length2 = *(&institution.ranking + 1) - institution.ranking;
+    int rank_array_length = *(&institution.ranking + 1) - institution.ranking;
 
     // If institution capacity - institution assigned count is higher than 0, then child is assigned.
     if (institution.capacity - institution.assigned_count > 0) {
