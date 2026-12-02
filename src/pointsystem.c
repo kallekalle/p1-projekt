@@ -1,6 +1,6 @@
 #include "main_header.h"
 int number_of_days(int date);
-void point_system(institution_t institutions[], int number_of_institutions, child_t child   [], int number_of_children) {
+void point_system(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children) {
     number_of_days(child[0].application_date);
     // For each institution we need to make a list of students
     int i = 0; // Runs of institutions
