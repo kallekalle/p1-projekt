@@ -47,7 +47,7 @@ int main(void) {
     point_system(institutions, number_of_institutions, children, number_of_children);
     for (int i = 0; i < number_of_institutions; i++) {
         printf("loop is running\n");
-        printf("%d\n", institutions[i].number_of_applicants);
+        printf("%s\n", institutions[i].name);
         for (int j = 0; j < institutions[i].number_of_applicants; j++) {
             printf("%d\n", institutions[i].child_with_points[j].points);
         }
