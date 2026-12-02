@@ -23,15 +23,9 @@ void institution_list_child(institution_t institutions[], int number_of_institut
                 }
 
                 else if (institutions[k].ranking[b].points == institutions[k].ranking[a].points) {
-                    child_assigned_t child_1 = institutions[k].ranking[a];
-                    child_assigned_t child_2 = institutions[k].ranking[b];
-
-                    child_assigned_t winner = tiebreaker(child_1, child_2);
-
-                    if (strcmp(winner.cpr, child_1.cpr) != 0) {
-                        // If child 2 wins, then child 2 has to be ranked before
-                        // child 1
-                        child_t temp = institutions[k].ranking[a];
+                    if (tiebreaker() == 1) {
+                        // Tie breaker runs and picks a child
+                        child_assigned_t temp = institutions[k].ranking[a];
                         institutions[k].ranking[a] = institutions[k].ranking[b];
                         institutions[k].ranking[b] = temp;
                     }
