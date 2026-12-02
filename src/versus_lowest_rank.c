@@ -1,25 +1,30 @@
 #include "main_header.h"
 
-int versus_lowest_rank(int number_of_children, child_t prop_child, institution_t institution) {
-    unsigned int lowest_rank_child;
-    unsigned int rank_prop_child;
-    for(int i = number_of_children; i == 0; i --) {
-        if (institution.ranking[i] == institution.index) {
-            lowest_rank_child = institution.ranking[i];
+bool versus_lowest_rank(child_t prop_child, institution_t institution) {
+    // int for placement of children in the ranking.
+    int rank_lowest_child;
+    int rank_prop_child;
+
+    // Searches through ranking array from buttom to placement of proposing child
+    for (int i = institution.assigned_count; i == 0; i --) {
+        if (institution.ranking[i].cpr == prop_child.cpr) {
+            rank_prop_child =  i;
             break;
         }
-        // No child is found, should not be possible
+        // Else should not be possible, as the child has been ranked by the institution.
     }
-    // for (int j = number_of_children; j == 0; j --) {
-    //     if (prop_child.cpr == institution.ranking[j]) {
-    //         rank_prop_child = institution.ranking[j];
-    //     }
-    // }
-    if (rank_prop_child > lowest_rank_child) {
+
+    for (int i = institution.assigned_count; i == 0; i--) {
+        if (institution.ranking[i].is_assigned == 1) {
+            rank_lowest_child = i;
+        }
+    }
+
+    if (rank_prop_child > rank_lowest_child) {
         // Proposing child is ranked highest
-        return 1;
+        return true;
     } else {
         // Proposing child is ranked lowest
-        return 0;
+        return false;
     }
 }

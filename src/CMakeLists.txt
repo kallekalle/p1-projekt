@@ -8,8 +8,8 @@ add_executable(main main.c
         count_children.c
         # daa.c
         all_assigned.c
-        versus_lowest_rank.c
+        # versus_lowest_rank.c
         # institution_sorting_list.c
-        accept_or_reject.c
+        # accept_or_reject.c
         count_institutions.c
 )
