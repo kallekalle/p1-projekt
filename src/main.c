@@ -8,44 +8,40 @@ int main(void) {
     FILE *input_file_children = file_choice();
     FILE *input_file_institutions = fopen("institutions.tsv", "r");
 
-    char header[1024];
-    // Checks if the headers are readable - exits if not
+    // Calls the count_children function with the selected input file to declare number_of_children with the current
     int number_of_children = count_children(input_file_children);
-
+    // When count_children is called, the entire file gets run-through, therefore we need to rewind it before reading from it
     rewind(input_file_children);
+
+    // Same principle here...
+    int number_of_institutions = count_institutions(input_file_institutions);
+    rewind(input_file_institutions);
+
+    char header[1024]; // Checks if the headers are readable - exits if not
+    char header2[1024];
     if (fgets(header, sizeof header, input_file_children) == NULL) {
-        fprintf(stderr, "Could not read the header\n");
+        fprintf(stderr, "Could not read the header in children dataset\n");
         fclose(input_file_children);
         return EXIT_FAILURE;
     }
+    if (fgets(header2, sizeof header2, input_file_institutions) == NULL) {
+        fprintf(stderr, "Could not read the header in institutions dataset\n");
+        fclose(input_file_institutions);
+        return EXIT_FAILURE;
+    }
+
     child_t children[MAX_CHILDREN];
     institution_t institutions[MAX_INSTITUTIONS];
 
-    /*
-    lav en int i main der kalder count children funktionen og får antallet af børn
-    så modificer read_from_file så det antal børn sendes med videre og for-løkken der i
-    så læser det antal børn
-    */
+    // Initiates the file reading with the selected child file and the institutions file, along with the children and institutions struct
+    // and the given number of kids and institutions
+    read_from_file(input_file_children, input_file_institutions, children, institutions, number_of_children, number_of_institutions);
 
-
-    read_from_file(input_file_children, input_file_institutions, children, institutions, number_of_children);
-
-    // Test line:
-    // printf("%s\n", children[49].name);
-
-    // printf("%d\n", childcount);
-
+    // Prints the headers of the data file
     printf("Name\tCPR-number\tSibling institution index (-1 = none)\tPreferences 1-5\tSpecial needs (true or false)\tApplication date "
            "(DDMMYYYY)\n");
 
-
-    // Prints the first 10 children to test that it works
-    // for (int i = 0; i < 10; i++) {
-    //     read_from_file(input_file);
-    //     print_child(input_child);
-    // }
-    // printf("%d", );
-
+    // Closes the files
     fclose(input_file_children);
     fclose(input_file_institutions);
     return 0;

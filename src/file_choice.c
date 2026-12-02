@@ -1,7 +1,6 @@
 #include "main_header.h"
 
-FILE *file_choice()
-{
+FILE *file_choice() {
     int choice;
     FILE *input_file;
 
@@ -14,8 +13,7 @@ FILE *file_choice()
     scanf("%d", &choice);
 
     // Switch-case that opens a specific file based on user input
-    switch (choice)
-    {
+    switch (choice) {
     case 1:
         input_file = fopen("children.tsv", "r");
         break;
@@ -35,8 +33,7 @@ FILE *file_choice()
         return 0;
     }
 
-    if (input_file == NULL)
-    {
+    if (input_file == NULL) {
         printf("Error: Could not open file\n");
         exit(EXIT_FAILURE);
     }

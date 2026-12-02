@@ -50,7 +50,7 @@ typedef struct
     int index;
     char name[MAX_NAME_LENGTH];
     int capacity;
-    int assigned[MAX_CAPACITY];
+    int assigned[MAX_CAPACITY]; // Can be removed as children are stored in ranking with a is_assigned boolean
     int assigned_count;
     int number_of_applicants;
     //child_t point[MAX_CHILDREN];   // How many points each child gets
@@ -64,9 +64,10 @@ typedef struct
 
 bool tiebreaker();
 int count_children(FILE *fc);
-void accept_or_reject (int number_of_children, child_t prop_child, institution_t institution);
+int count_institutions(FILE *fi);
+void accept_or_reject (child_t prop_child, institution_t institution);
 FILE *file_choice();
-void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children);
+void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children, int number_of_institutions);
 void print_child(child_t child);
 void institution_list_child(institution_t institutions[], int number_of_institutions, child_assigned_t child[], int number_of_children);
 bool versus_lowest_rank(child_t prop_child, institution_t institution);

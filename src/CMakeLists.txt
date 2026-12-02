@@ -2,7 +2,7 @@ add_executable(main main.c
         main_header.h
         tiebreaker.c
         file_choice.c
-        print_child.c
+        # print_child.c
         read_from_file.c
         # pointsystem.c
         count_children.c
