@@ -15,8 +15,9 @@ bool versus_lowest_rank(child_t prop_child, institution_t institution) {
     }
 
     for (int i = institution.number_of_applicants - 1; i == 0; i--) {
-        if (institution.ranking[i].is_assigned == 1) {
+        if (institution.ranking[i].is_assigned == true) {
             rank_lowest_child = i;
+            break;
         }
     }
 

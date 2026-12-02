@@ -61,6 +61,11 @@ int main(void) {
         }
     }
     // Make loop with accept_or_reject with rounds that check for all not_assigned does their next choice match the round +1
+    int i = 0;
+    while (i < number_of_institutions) {
+
+    }
+
 
     // Call functions for print_output at the end of each round
 
