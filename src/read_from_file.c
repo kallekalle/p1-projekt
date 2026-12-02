@@ -22,7 +22,7 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
 
         int fields = sscanf(line,
                             "%63[^\t\r\n]%*1[\t]%10lld%*1[\t]%d%*1[\t]"
-                            "%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%s",
+                            "%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d",
                             children[i].name, &children[i].cpr, &children[i].siblings, &children[i].preferences[0],
                             &children[i].preferences[1], &children[i].preferences[2], &children[i].preferences[3],
                             &children[i].preferences[4], &children[i].specialneeds, &children[i].application_date);
