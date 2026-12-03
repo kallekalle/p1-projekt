@@ -2,9 +2,10 @@
 
 bool versus_lowest_rank(child_t children[], int number_of_children, child_t *prop_child, institution_t *institution) {
     // int for placement of children in the ranking.
-    int rank_lowest_child;
+    int rank_lowest_child = -1; //Assigned -1 so an institution with 0 capacity doesn't create unassigned behaviour.
+    int rank_prop_child = -1; // --//--
     long long lowest_child_cpr;
-    int rank_prop_child;
+
 
     // Searches through ranking array from bottom to placement of proposing child
     for (int i = institution->number_of_applicants - 1; i >= 0; i --) {

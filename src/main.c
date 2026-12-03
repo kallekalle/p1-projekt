@@ -1,6 +1,7 @@
 #include "main_header.h"
 
 int main(void) {
+    //srand skal seedes til et specifikt tal i endelig aflevering, grundet at kunne genskabe resultater.
     srand(time(NULL)); // Seeds the tiebreaker function - done in main to actually be random.
 
     FILE *input_file_children = file_choice();

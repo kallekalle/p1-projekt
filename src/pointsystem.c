@@ -33,6 +33,8 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
         i++;
     }
 }
+//Denne funktion skal til eksamen og projektskrivning gerne bruge afleveringsdato i stedet for dags dato
+//grundet vi gerne vil kunne genskabe præcise resultater, og derved samme point.
 // Function to calculate number of days since application date
 int number_of_days(int date) {
     time_t now = time(NULL); // Getting the current time

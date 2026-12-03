@@ -23,7 +23,7 @@ typedef struct
     char name[MAX_NAME_LENGTH];
     long long cpr; //Can be stored as an integer because it is never used outside cases where %010 solves missing 0's in front
     int siblings;// Institution index they have a sibling at, or -1 if the child has no siblings in an institution.
-    int preferences[MAX_PREFERENCES]; // Preferences listed from the array places 0-4
+    int preferences[MAX_PREFERENCES]; // Preferences listed by index in the array places 0-4 so "most preferred = 0". Doesn't work if unindexed institution is listed.
     int next_choice; //Count of how many times they have proposed, the index for their next proposal is "preferences[next_choice]" then
     int specialneeds; // True/1 or false/0 - no degrees of special needs implemented
     int application_date;
@@ -42,7 +42,7 @@ typedef struct
 {
     int index; //All institutions are ordered and given an index from 0-k where k is the number of institution
     char name[MAX_NAME_LENGTH];
-    int capacity;
+    int capacity; //Institution cannot be included in dataset if capacity is 0.
     int assigned[MAX_CAPACITY]; // Can be removed as children are stored in ranking with a is_assigned boolean
     int assigned_count; //Amount of children currently assigned
     int number_of_applicants; //Tælles og bruges denne variable overhovedet?

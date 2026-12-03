@@ -2,7 +2,8 @@
 
 
 bool tiebreaker(void) {
-    // Makes randomvalue which will be given value 0 or 1
+    //Nuværende tiebreaker skal sløjfes og hvert barn skal i stedet have en seedet værdi der bruges til tiebreak.
+    //Makes randomvalue which will be given value 0 or 1
     int random_value = rand() % 2;
 
     // randomvalue determines which child is returned from the function.
