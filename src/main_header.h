@@ -17,12 +17,6 @@
 #include <stdbool.h>
 #include <time.h>
 
-// Makes it possible to print æøå in the terminal
-#ifdef _WIN32
-#include <windows.h>
-#endif
-
-
 /* Struct for each child registered for allocation */
 typedef struct
 {

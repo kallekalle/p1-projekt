@@ -7,6 +7,6 @@ int count_children(FILE *fc) {
     while (fgets(line, sizeof line, fc) != NULL) {
         count++;
     }
-    count--;
+    count--; // It also counts the headers in the file, so we need to subtract one from the count
     return count;
 }
