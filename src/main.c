@@ -41,5 +41,7 @@ int main(void) {
 
     deferred_acceptance(children, number_of_children, institutions, number_of_institutions);
 
+    print_stats(children, institutions, number_of_children, number_of_institutions);
+
     return 0;
 }

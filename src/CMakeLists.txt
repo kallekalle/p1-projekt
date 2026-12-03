@@ -13,4 +13,5 @@ add_executable(main main.c
         print_cpr_and_rounds_results.c
         da.c
         print_unassigned.c
+        print_stats.c
 )
