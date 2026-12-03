@@ -9,10 +9,13 @@ void print_rounds_results(institution_t institutions[], int number_of_institutio
     for (int i = 0; i < number_of_institutions; i++) {
         fprintf (f, "Name: %s\n", institutions[i].name);
         for (int j = 0; j < institutions[i].number_of_applicants; j++) {
+            if (!institutions[i].ranking[j].is_assigned) { //Note: Added this check to verify that j child getting written is assigned to k institution
+                continue; //Note: Continue just runs the loop again but j++
+            }
             long long new_cpr = institutions[i].ranking[j].cpr;
             int digit_counter = 0;
             int divider = 10;
-            while (new_cpr >= 9) {
+            while (new_cpr > 0) { //Note: Changed <= 9 to > 0, because mesteren said so
                 new_cpr /= divider;
                 digit_counter++;
             }
