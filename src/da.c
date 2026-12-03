@@ -3,11 +3,13 @@
 void deferred_acceptance(child_t children[], int number_of_children, institution_t institutions[], int number_of_institutions) {
     int round_count = 0;
 
-    while (all_assigned(children, institutions, number_of_children, number_of_institutions) == false && round_count < 5) {
+    while (all_assigned(children, institutions, number_of_children, number_of_institutions) == false) {
         for (int i = 0; i < number_of_children; i++) {
-            for (int j = 0; j < number_of_institutions; j++) {
-                if (children[i].preferences[children[i].next_choice] == institutions[j].index) { // finds institution that matches child's preference
-                    accept_or_reject (&children[i], &institutions[j]);
+            if (children[i].assigned == -1) {
+                for (int j = 0; j < number_of_institutions; j++) {
+                    if (children[i].preferences[children[i].next_choice] == institutions[j].index) { // finds institution that matches child's preference
+                        accept_or_reject (&children[i], &institutions[j]);
+                    }
                 }
             }
         }

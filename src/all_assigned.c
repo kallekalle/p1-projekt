@@ -2,9 +2,8 @@
 
 bool all_assigned(child_t child[], institution_t institutions[], int number_of_children, int number_of_institutions) {
     for (int i = 0; i < number_of_children; i++) {
-        if (child[i].assigned != -1) {
+        if (child[i].assigned == -1 && child[i].next_choice == 5) {
             return 0;
-
         }
     }
     return 1;
