@@ -21,14 +21,13 @@
 typedef struct
 {
     char name[MAX_NAME_LENGTH];
-    long long cpr; //Regner cifre og minusser med 10 og tilføjer antal 0'er
-    int siblings;              // Institution index, or -1 if the child has no siblings in an institution.
-    int preferences[MAX_PREFERENCES]; // Preferences listed from 0-4
-    int points[MAX_PREFERENCES]; // Parallel array to preferences with points for each
-    int next_choice; // Count of how many of their preferences they already have applied to. Will always start at 0.
-    int specialneeds; // True/1 or false/0 - doesn't say "how" special needs
+    long long cpr; //Can be stored as an integer because it is never used outside cases where %010 solves missing 0's in front
+    int siblings;// Institution index they have a sibling at, or -1 if the child has no siblings in an institution.
+    int preferences[MAX_PREFERENCES]; // Preferences listed from the array places 0-4
+    int next_choice; //Count of how many times they have proposed, the index for their next proposal is "preferences[next_choice]" then
+    int specialneeds; // True/1 or false/0 - no degrees of special needs implemented
     int application_date;
-    int assigned; // Which institution the child is currently assigned to
+    int assigned; // Which institution the child is currently assigned to, -1 when unassigned.
 } child_t;
 
 
@@ -41,34 +40,39 @@ typedef struct {
 
 typedef struct
 {
-    int index;
+    int index; //All institutions are ordered and given an index from 0-k where k is the number of institution
     char name[MAX_NAME_LENGTH];
     int capacity;
     int assigned[MAX_CAPACITY]; // Can be removed as children are stored in ranking with a is_assigned boolean
-    int assigned_count;
-    int number_of_applicants;
-    //child_t point[MAX_CHILDREN];   // How many points each child gets
-    int applicants[MAX_CHILDREN];
-    child_assigned_t ranking[MAX_CHILDREN]; // Will contain CPR numbers, is the institution priority list of the children
-    child_assigned_t child_with_points[MAX_CHILDREN];
-    // child_t tentative_array[MAX_CAPACITY]
+    int assigned_count; //Amount of children currently assigned
+    int number_of_applicants; //Tælles og bruges denne variable overhovedet?
+    int applicants[MAX_CHILDREN]; //Eller denne?
+    child_assigned_t ranking[MAX_CHILDREN]; //The struct the "institution_sorting_list" uses to place the order of children through points
+    child_assigned_t child_with_points[MAX_CHILDREN]; //The struct the "pointsystem.c" uses to store points and cpr
 } institution_t;
 
-/* Function prototypes below here */
 
-bool tiebreaker();
+//Function prototypes listed in the order they are called:
+
+//Functions for gathering the data of children and institutions.
+FILE *file_choice();
 int count_children(FILE *fc);
 int count_institutions(FILE *fi);
-void accept_or_reject (child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
-FILE *file_choice();
 void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children, int number_of_institutions);
-void print_child(child_t child);
+//Function for assigning each child points at every institution.
+void point_system(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
+//Function for making every institution's ranked list of all their applicants.
 void institution_list_child(institution_t institutions[], int number_of_institutions, int number_of_children);
+//Functions for deferred acceptance algorithm
+void deferred_acceptance(child_t children[], int number_of_children, institution_t institutions[], int number_of_institutions);
+void accept_or_reject (child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
+bool all_assigned(child_t child[], institution_t institutions[], int number_of_children, int number_of_institutions);
 bool versus_lowest_rank(child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
+bool tiebreaker();
+//Functions for writing round and final results into text files.
 void print_rounds_results(institution_t institutions[], int number_of_institutions, int round_count);
 void print_unassigned(child_t children[], int number_of_children);
-void point_system(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
-bool all_assigned(child_t child[], institution_t institutions[], int number_of_children, int number_of_institutions);
-void deferred_acceptance(child_t children[], int number_of_children, institution_t institutions[], int number_of_institutions);
 void print_stats(child_t children[], institution_t institutions[], int number_of_children, int number_of_institutions);
+
+void print_child(child_t child); //Denne bliver vel aldrig brugt?
 #endif // P1_PROJEKT_HEADERFILE_H
