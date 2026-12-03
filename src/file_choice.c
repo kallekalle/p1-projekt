@@ -19,14 +19,12 @@ FILE *file_choice() {
         break;
 
     case 2:
-        printf("Dataset not implemented\n"); // missing dataset
-        return 0;
-        // break;
+        input_file = fopen("children/children2.tsv", "r");
+        break;
 
     case 3:
-        printf("Dataset not implemented\n"); // missing dataset
-        return 0;
-        // break;
+        input_file = fopen("children/children3.tsv", "r");
+        break;
 
     default:
         printf("Invalid dataset\n");
