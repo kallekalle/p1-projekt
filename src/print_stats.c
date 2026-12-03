@@ -10,7 +10,7 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
     double average = 0;
     int assigned_count = 0;
     for (int i = 0; i < number_of_children; i++) {
-        if (children[i].next_choice != 6) {
+        if (children[i].assigned != -1) {
             average += children[i].next_choice;
             assigned_count++;
         } 
