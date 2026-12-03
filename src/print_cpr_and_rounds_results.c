@@ -1,7 +1,9 @@
 #include "main_header.h"
 
-void print_rounds_results(institution_t institutions[], int number_of_institutions) {
-    FILE *f = fopen ("rounds_results.txt", "w");
+void print_rounds_results(institution_t institutions[], int number_of_institutions, int round_count) {
+    char filename[50];
+    sprintf(filename, "round_results/round_%d_results.txt", round_count);
+    FILE *f = fopen (filename, "w");
     if (f == NULL) {
         perror ("Couldn't create file");
         return;
