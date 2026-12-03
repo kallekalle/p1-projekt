@@ -2,7 +2,6 @@
 
 
 bool tiebreaker() {
-    srand(time(NULL));
     // Makes randomvalue which will be given value 0 or 1
     int random_value = rand() % 2;
 

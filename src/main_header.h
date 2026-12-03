@@ -65,12 +65,12 @@ typedef struct
 bool tiebreaker();
 int count_children(FILE *fc);
 int count_institutions(FILE *fi);
-void accept_or_reject (child_t children[], child_t *prop_child, institution_t *institution);
+void accept_or_reject (child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
 FILE *file_choice();
 void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children, int number_of_institutions);
 void print_child(child_t child);
 void institution_list_child(institution_t institutions[], int number_of_institutions, int number_of_children);
-bool versus_lowest_rank(child_t children[], child_t *prop_child, institution_t *institution);
+bool versus_lowest_rank(child_t children[], int number_of_children, child_t *prop_child, institution_t *institution)
 void print_rounds_results(institution_t institutions[], int number_of_institutions);
 void point_system(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
 bool all_assigned(child_t child[], institution_t institutions[], int number_of_children, int number_of_institutions);

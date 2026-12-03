@@ -1,8 +1,9 @@
 #include "main_header.h"
 
-bool versus_lowest_rank(child_t children[], child_t *prop_child, institution_t *institution) {
+bool versus_lowest_rank(child_t children[], int number_of_children, child_t *prop_child, institution_t *institution) {
     // int for placement of children in the ranking.
     int rank_lowest_child;
+    long long lowest_child_cpr;
     int rank_prop_child;
 
     // Searches through ranking array from bottom to placement of proposing child
@@ -25,7 +26,13 @@ bool versus_lowest_rank(child_t children[], child_t *prop_child, institution_t *
         // Proposing child is ranked highest and thereby the lowest placement in the array
         // Change lowest ranked child is_assigned to false
         institution->ranking[rank_lowest_child].is_assigned = false;
-        children[rank_lowest_child].assigned = -1;
+        lowest_child_cpr = institution->ranking[rank_lowest_child].cpr;
+        for (int i = 0; i < number_of_children; i++) {
+            if (children[i].cpr == lowest_child_cpr) {
+                children[i].assigned = -1;
+                break;
+            }
+        }
         return true;
     } else {
         // Proposing child is ranked lowest

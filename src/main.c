@@ -8,6 +8,8 @@ int main(void) {
     FILE *input_file_children = file_choice();
     FILE *input_file_institutions = fopen("institutions.tsv", "r");
 
+    srand(time(NULL)); // Is here for tiebreaker to actually be random
+
     // Calls the count_children function with the selected input file to declare number_of_children with the current
     int number_of_children = count_children(input_file_children);
     // When count_children is called, the entire file gets run-through, therefore we need to rewind it before reading from it
