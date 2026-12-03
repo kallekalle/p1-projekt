@@ -28,7 +28,6 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
                             &children[i].preferences[1], &children[i].preferences[2], &children[i].preferences[3],
                             &children[i].preferences[4], &children[i].specialneeds, &children[i].application_date);
         // Test print:
-        printf("%d %010lld\n", i, children[i].cpr);
         if (fields != 10) {
             fprintf(stderr, "Could not read all fields for the child\n");
             exit(EXIT_FAILURE);
@@ -42,10 +41,9 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
                             "%d%*1[\t]%63[^\t\r\n]%*1[\t]%d",
                             &institutions[i].index, institutions[i].name, &institutions[i].capacity);
         // Test print:
-        printf("%d %d\n", i, institutions[i].index);
-        // if (fields != 3) {
-        //     fprintf(stderr, "Could not read all fields for the institution\n");
-        //     exit(EXIT_FAILURE);
-        // }
+        if (fields != 3) {
+            fprintf(stderr, "Could not read all fields for the institution\n");
+            exit(EXIT_FAILURE);
+        }
     }
 }

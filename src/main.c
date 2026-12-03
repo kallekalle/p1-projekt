@@ -38,12 +38,6 @@ int main(void) {
     point_system(institutions, number_of_institutions, children, number_of_children);
 
     institution_list_child(institutions, number_of_institutions, number_of_children);
-    for (int i = 0; i < number_of_institutions; i++) {
-        printf("\n\n%s\n", institutions[i].name);
-        for (int j = 0; j < institutions[i].number_of_applicants; j++) {
-            printf("%010lld %d\n", institutions[i].ranking[j].cpr, institutions[i].ranking[j].points);
-        }
-    }
 
     deferred_acceptance(children, number_of_children, institutions, number_of_institutions);
 

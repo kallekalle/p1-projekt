@@ -38,7 +38,5 @@ FILE *file_choice() {
         exit(EXIT_FAILURE);
     }
 
-    printf("\nDataset opened!\n\n");
-
     return input_file;
 }
