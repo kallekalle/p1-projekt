@@ -63,7 +63,7 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
 void point_system(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
 //Function for making every institution's ranked list of all their applicants.
 void institution_list_child(institution_t institutions[], int number_of_institutions, int number_of_children);
-//Functions for deferred acceptance algorithm
+//Functions for deferred acceptance algorithm //Måske disse i stedet skal have prototype indeni "deferred_acceptance"?
 void deferred_acceptance(child_t children[], int number_of_children, institution_t institutions[], int number_of_institutions);
 void accept_or_reject (child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
 bool all_assigned(child_t child[], institution_t institutions[], int number_of_children, int number_of_institutions);
