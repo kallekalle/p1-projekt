@@ -1,6 +1,6 @@
 #include "main_header.h"
 
-FILE *file_choice() {
+FILE *file_choice(void) {
     int choice;
     FILE *input_file;
 

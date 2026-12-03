@@ -55,7 +55,7 @@ typedef struct
 //Function prototypes listed in the order they are called:
 
 //Functions for gathering the data of children and institutions.
-FILE *file_choice();
+FILE *file_choice(void);
 int count_children(FILE *fc);
 int count_institutions(FILE *fi);
 void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children, int number_of_institutions);
@@ -68,7 +68,7 @@ void deferred_acceptance(child_t children[], int number_of_children, institution
 void accept_or_reject (child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
 bool all_assigned(child_t child[], institution_t institutions[], int number_of_children, int number_of_institutions);
 bool versus_lowest_rank(child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
-bool tiebreaker();
+bool tiebreaker(void);
 //Functions for writing round and final results into text files.
 void print_rounds_results(institution_t institutions[], int number_of_institutions, int round_count);
 void print_unassigned(child_t children[], int number_of_children);
