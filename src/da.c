@@ -17,4 +17,6 @@ void deferred_acceptance(child_t children[], int number_of_children, institution
         round_count ++;
         print_rounds_results(institutions, number_of_institutions, round_count);
     }
+    print_unassigned(children, number_of_children);
 }
+

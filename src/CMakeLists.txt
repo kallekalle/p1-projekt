@@ -12,4 +12,5 @@ add_executable(main main.c
         count_institutions.c
         print_cpr_and_rounds_results.c
         da.c
+        print_unassigned.c
 )
