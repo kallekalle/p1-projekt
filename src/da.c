@@ -5,10 +5,11 @@ void deferred_acceptance(child_t children[], int number_of_children, institution
 
     while (all_assigned(children, institutions, number_of_children, number_of_institutions) == false) {
         for (int i = 0; i < number_of_children; i++) {
-            if (children[i].assigned == -1) {
+            if (children[i].assigned == -1 && children[i].next_choice < MAX_PREFERENCES) {
                 for (int j = 0; j < number_of_institutions; j++) {
                     if (children[i].preferences[children[i].next_choice] == institutions[j].index) { // finds institution that matches child's preference
-                        accept_or_reject (&children[i], &institutions[j]);
+                        accept_or_reject (children, &children[i], &institutions[j]);
+                        break;
                     }
                 }
             }
