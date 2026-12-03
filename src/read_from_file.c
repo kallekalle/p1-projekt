@@ -19,7 +19,7 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
     
     for (int i = 0; i < number_of_children; i++) {
         fgets(line, sizeof line, fc);
-
+        children[i].assigned = 0;
         int fields = sscanf(line,
                             "%63[^\t\r\n]%*1[\t]%10lld%*1[\t]%d%*1[\t]"
                             "%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d%*1[\t]%d",

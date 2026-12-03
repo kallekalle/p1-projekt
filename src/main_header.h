@@ -74,5 +74,5 @@ bool versus_lowest_rank(child_t *prop_child, institution_t *institution);
 void print_rounds_results(institution_t institutions[], int number_of_institutions);
 void point_system(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
 bool all_assigned(child_t child[], institution_t institutions[], int number_of_children, int number_of_institutions);
-
+void deferred_acceptance(child_t children[], int number_of_children, institution_t institutions[], int number_of_institutions);
 #endif // P1_PROJEKT_HEADERFILE_H

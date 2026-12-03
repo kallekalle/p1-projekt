@@ -11,4 +11,5 @@ add_executable(main main.c
         accept_or_reject.c
         count_institutions.c
         print_cpr_and_rounds_results.c
+        da.c
 )
