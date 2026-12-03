@@ -2,6 +2,7 @@
 /.idea/
 /src/.idea/
 .clang-format
+rounds_results.txt
 
 # Template below
 # Default ignored files
