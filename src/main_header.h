@@ -25,7 +25,7 @@ typedef struct
     int siblings;// Institution index they have a sibling at, or -1 if the child has no siblings in an institution.
     int preferences[MAX_PREFERENCES]; // Preferences listed by index in the array places 0-4 so "most preferred = 0". Doesn't work if unindexed institution is listed.
     int next_choice; //Count of how many times they have proposed, the index for their next proposal is "preferences[next_choice]" then
-    int specialneeds; // True/1 or false/0 - no degrees of special needs implemented
+    bool specialneeds; // True/1 or false/0 - no degrees of special needs implemented
     int application_date;
     int assigned; // Which institution the child is currently assigned to, -1 when unassigned.
 } child_t;
