@@ -62,8 +62,9 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
     printf("Percentages:\n");
     printf("%.2lf %%\n %.2lf %%\n %.2lf %%\n %.2lf %%\n %.2lf %%\n %.2lf %%\n", pref1, pref2, pref3, pref4, pref5, unassigned);
 
+    // TODO: Percentage of children print to file
+
+    // TODO: How much capacity does each institution have left
 
     fclose(f);
-
-    // TODO: Percentage of children who were assigned to their first priority
 }

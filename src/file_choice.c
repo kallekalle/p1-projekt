@@ -19,7 +19,7 @@ FILE *file_choice(void) {
         break;
 
     case 2:
-        input_file = fopen("children/children2.tsv", "r");
+        input_file = fopen("children/children1000.tsv", "r");
         break;
 
     case 3:
