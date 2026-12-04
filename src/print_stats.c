@@ -17,6 +17,52 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
     }
     average /= assigned_count;
     fprintf(f, "%0.2lf \n", average);
+
+    int pref1 = 0;
+    int pref2 = 0;
+    int pref3 = 0;
+    int pref4 = 0;
+    int pref5 = 0;
+    int unassigned = 0;
+
+    for (int i = 0; i < number_of_children; i++) {
+        switch (children[i].next_choice) {
+            case 1:
+                pref1++;
+                break;
+            case 2:
+                pref2++;
+                break;
+            case 3:
+                pref3++;
+                break;
+            case 4:
+                pref4++;
+                break;
+            case 5:
+                pref5++;
+                break;
+            case 6:
+                unassigned++;
+                break;
+            default:
+                perror("Child with incorrect next_choice");
+                exit(EXIT_FAILURE);
+        }
+    }
+    pref1/=number_of_children*100;
+    pref2/=number_of_children*100;
+    pref3/=number_of_children*100;
+    pref4/=number_of_children*100;
+    pref5/=number_of_children*100;
+    unassigned/=number_of_children*100;
+
+
+
+    printf("Percentages:\n");
+    printf("%d %%\n %d %%\n %d %%\n %d %%\n %d %%\n %d %%\n", pref1, pref2, pref3, pref4, pref5, unassigned);
+
+
     fclose(f);
 
     // TODO: Percentage of children who were assigned to their first priority
