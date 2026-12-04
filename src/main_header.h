@@ -27,7 +27,6 @@ typedef struct
     int next_choice; //Count of how many times they have proposed, the index for their next proposal is "preferences[next_choice]" then
     int specialneeds; // True/1 or false/0 - no degrees of special needs implemented. Uses int as bools cannot be scanf'ed
     int application_date;
-    int tiebreaker_value; // This is a randomly given value that will be deciding factor if a tiebreaker occours
     int assigned; // Which institution the child is currently assigned to, -1 when unassigned.
 } child_t;
 
@@ -37,6 +36,7 @@ typedef struct {
     long long cpr;
     int points;
     bool is_assigned;
+    int tiebreaker_value; // This is a randomly given value that will be deciding factor if a tiebreaker occours
 } child_assigned_t;
 
 typedef struct
@@ -68,7 +68,7 @@ void deferred_acceptance(child_t children[], int number_of_children, institution
 void accept_or_reject (child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
 bool all_assigned(child_t child[], institution_t institutions[], int number_of_children, int number_of_institutions);
 bool versus_lowest_rank(child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
-bool tiebreaker(child_t child1, child_t child2);
+bool tiebreaker(child_assigned_t *child1, child_assigned_t *child2);
 //Functions for writing round and final results into text files.
 void print_rounds_results(institution_t institutions[], int number_of_institutions, int round_count);
 void print_unassigned(child_t children[], int number_of_children);
