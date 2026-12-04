@@ -18,12 +18,12 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
     average /= assigned_count;
     fprintf(f, "%0.2lf \n", average);
 
-    int pref1 = 0;
-    int pref2 = 0;
-    int pref3 = 0;
-    int pref4 = 0;
-    int pref5 = 0;
-    int unassigned = 0;
+    double pref1 = 0;
+    double pref2 = 0;
+    double pref3 = 0;
+    double pref4 = 0;
+    double pref5 = 0;
+    double unassigned = 0;
 
     for (int i = 0; i < number_of_children; i++) {
         switch (children[i].next_choice) {
@@ -50,12 +50,12 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
                 exit(EXIT_FAILURE);
         }
     }
-    pref1/=number_of_children*100;
-    pref2/=number_of_children*100;
-    pref3/=number_of_children*100;
-    pref4/=number_of_children*100;
-    pref5/=number_of_children*100;
-    unassigned/=number_of_children*100;
+    pref1 =pref1/number_of_children*100;
+    pref2 =pref2/number_of_children*100;
+    pref3 =pref3/number_of_children*100;
+    pref4 =pref4/number_of_children*100;
+    pref5 =pref5/number_of_children*100;
+    unassigned =unassigned/number_of_children*100;
 
 
 
