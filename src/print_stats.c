@@ -26,30 +26,30 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
     double unassigned = 0;
 
     for (int i = 0; i < number_of_children; i++) {
-        switch (children[i].next_choice) {
-            case 1:
-                pref1++;
-                break;
-            case 2:
-                pref2++;
-                break;
-            case 3:
-                pref3++;
-                break;
-            case 4:
-                pref4++;
-                break;
-            case 5:
-                pref5++;
-                break;
-            case 6:
-                unassigned++;
-                break;
-            default:
-                perror("Child with incorrect next_choice");
-                exit(EXIT_FAILURE);
+        if (children[i].assigned != -1) {
+            switch (children[i].next_choice) {
+                case 1:
+                    pref1++;
+                    break;
+                case 2:
+                    pref2++;
+                    break;
+                case 3:
+                    pref3++;
+                    break;
+                case 4:
+                    pref4++;
+                    break;
+                case 5:
+                    pref5++;
+                    break;
+                default:
+                    perror("Child with incorrect next_choice");
+                    exit(EXIT_FAILURE);
+            }
         }
     }
+    unassigned = number_of_children - assigned_count;
     pref1 =pref1/number_of_children*100;
     pref2 =pref2/number_of_children*100;
     pref3 =pref3/number_of_children*100;
@@ -60,7 +60,7 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
 
 
     printf("Percentages:\n");
-    printf("%d %%\n %d %%\n %d %%\n %d %%\n %d %%\n %d %%\n", pref1, pref2, pref3, pref4, pref5, unassigned);
+    printf("%.2lf %%\n %.2lf %%\n %.2lf %%\n %.2lf %%\n %.2lf %%\n %.2lf %%\n", pref1, pref2, pref3, pref4, pref5, unassigned);
 
 
     fclose(f);
