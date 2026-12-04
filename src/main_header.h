@@ -25,8 +25,9 @@ typedef struct
     int siblings;// Institution index they have a sibling at, or -1 if the child has no siblings in an institution.
     int preferences[MAX_PREFERENCES]; // Preferences listed by index in the array places 0-4 so "most preferred = 0". Doesn't work if unindexed institution is listed.
     int next_choice; //Count of how many times they have proposed, the index for their next proposal is "preferences[next_choice]" then
-    bool specialneeds; // True/1 or false/0 - no degrees of special needs implemented
+    int specialneeds; // True/1 or false/0 - no degrees of special needs implemented. Uses int as bools cannot be scanf'ed
     int application_date;
+    int tiebreaker_value; // This is a randomly given value that will be deciding factor if a tiebreaker occours
     int assigned; // Which institution the child is currently assigned to, -1 when unassigned.
 } child_t;
 
@@ -45,8 +46,7 @@ typedef struct
     int capacity; //Institution cannot be included in dataset if capacity is 0.
     int assigned[MAX_CAPACITY]; // Can be removed as children are stored in ranking with a is_assigned boolean
     int assigned_count; //Amount of children currently assigned
-    int number_of_applicants; //Tælles og bruges denne variable overhovedet?
-    int applicants[MAX_CHILDREN]; //Eller denne?
+    int number_of_applicants; //Is used for each institution to know how many children are in their ranking list
     child_assigned_t ranking[MAX_CHILDREN]; //The struct the "institution_sorting_list" uses to place the order of children through points
     child_assigned_t child_with_points[MAX_CHILDREN]; //The struct the "pointsystem.c" uses to store points and cpr
 } institution_t;
@@ -68,7 +68,7 @@ void deferred_acceptance(child_t children[], int number_of_children, institution
 void accept_or_reject (child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
 bool all_assigned(child_t child[], institution_t institutions[], int number_of_children, int number_of_institutions);
 bool versus_lowest_rank(child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
-bool tiebreaker(void);
+bool tiebreaker(child_t child1, child_t child2);
 //Functions for writing round and final results into text files.
 void print_rounds_results(institution_t institutions[], int number_of_institutions, int round_count);
 void print_unassigned(child_t children[], int number_of_children);
