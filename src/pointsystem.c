@@ -18,7 +18,9 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
                 if (child[j].preferences[k] == i) // We check if the institution matches one of the childs prefs
                 { institutions[i].child_with_points[current_child].cpr = child[j].cpr;
                     institutions[i].number_of_applicants++; // The institutions number of applicants go up
-                if (child[j].specialneeds == 1) // Children with special needs get points
+                if (child[j].specialneeds != 0) // Children with special needs get points.
+                // Note: specialneeds gets scanned from the dataset as an integer, so it could potentially be greather than one,
+                // even though it functions as boolean, therefore we account for not equals 0.
                     institutions[i].child_with_points[current_child].points += 10000;
                 if (child[j].siblings == i) // Children with siblings get points
                     institutions[i].child_with_points[current_child].points += 5000;
