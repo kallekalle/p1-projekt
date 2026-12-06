@@ -4,7 +4,8 @@
 bool tiebreaker(child_assigned_t *child1, child_assigned_t *child2) {
     if (child1->tiebreaker_value > child2->tiebreaker_value) {
         return 0;
-    } else if (child1->tiebreaker_value == child2->tiebreaker_value) {
+    }
+    if (child1->tiebreaker_value == child2->tiebreaker_value) {
         int tiebreaker_value = rand() % 2;
         if (tiebreaker_value == 0) {
             return 0;
