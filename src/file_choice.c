@@ -1,5 +1,37 @@
 #include "main_header.h"
 
+
+/*
+Vi skal bruge det her library: #include <dirent.h>
+noget a la det her...
+
+
+#include <dirent.h>
+
+int main(void) {
+    DIR *dir = opendir(".");
+    struct dirent *entry;
+
+    if (dir == NULL) {
+        perror("Could not open directory");
+        return 1;
+    }
+
+    while ((entry = readdir(dir)) != NULL) {
+        printf("%s\n", entry->d_name);
+    }
+
+    closedir(dir);
+
+    return 0;
+}
+
+.. og så printer den en liste over alle filer i en given mappe.
+
+*/
+
+
+
 FILE *file_choice(void) {
     int choice;
     FILE *input_file;
