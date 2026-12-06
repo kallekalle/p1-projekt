@@ -5,6 +5,10 @@ int main(void) {
     srand(time(NULL)); // Seeds the tiebreaker function - done in main to actually be random.
 
     FILE *input_file_children = file_choice();
+    if (input_file_children == NULL) { //Checking if input dataset was found
+        fprintf(stderr,"Error: Invalid file choice\n");
+        exit(EXIT_FAILURE);
+    }
     FILE *input_file_institutions = fopen("institutions.tsv", "r");
 
     // Calls the count functions with the selected input file to declare number_of_children and number_of_institutions.
