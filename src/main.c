@@ -10,6 +10,10 @@ int main(void) {
         exit(EXIT_FAILURE);
     }
     FILE *input_file_institutions = fopen("institutions.tsv", "r");
+    if (input_file_institutions == NULL) { //Checking if input dataset was found
+        fprintf(stderr,"Error: Invalid file choice\n");
+        exit(EXIT_FAILURE);
+    }
 
     // Calls the count functions with the selected input file to declare number_of_children and number_of_institutions.
     // When count_children is called, the entire file gets run-through, therefore we need to rewind it before reading from it.
@@ -29,7 +33,7 @@ int main(void) {
         fclose(input_file_institutions);
         return EXIT_FAILURE;
     }
-
+    //Skal størrelsen på arrays eventuelt ændres til number_of variablerne?
     static child_t children[MAX_CHILDREN];
     static institution_t institutions[MAX_INSTITUTIONS];
 

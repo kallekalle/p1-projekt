@@ -3,6 +3,7 @@
 void deferred_acceptance(child_t children[], int number_of_children, institution_t institutions[], int number_of_institutions) {
     int round_count = 0;
 
+    //Loop runs until everyone is either assigned or has applied to all their preferences
     while (all_assigned(children, institutions, number_of_children, number_of_institutions) == false) {
         for (int i = 0; i < number_of_children; i++) {
             if (children[i].assigned == -1 && children[i].next_choice < MAX_PREFERENCES) {
