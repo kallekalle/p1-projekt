@@ -1,6 +1,7 @@
 #include "main_header.h"
 
-void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children, int number_of_institutions) {
+void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children,
+                    int number_of_institutions) {
 
     /* Todo: Lave et array af børn (vores struct) som alle værdier fra filen bliver skrevet ind i,
      * ved hjælp af et for loop. Vi skal bruge malloc til dette array, så det kan bruges udenfor
@@ -16,9 +17,12 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
      * directly on 'line' thereafter, and assign the data to the other
      * variables.
      */
-    
+
     for (int i = 0; i < number_of_children; i++) {
-        fgets(line, sizeof line, fc);
+        if (fgets(line, sizeof line, fc) == NULL) {
+            printf("Could not read next row in children.tsv\n");
+            exit(EXIT_FAILURE);
+        }
         children[i].assigned = -1;
         children[i].next_choice = 0;
         int fields = sscanf(line,
@@ -37,9 +41,8 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
     for (int i = 0; i < number_of_institutions; i++) {
         fgets(line2, sizeof line2, fi);
 
-        int fields = sscanf(line2,
-                            "%d%*1[\t]%63[^\t\r\n]%*1[\t]%d",
-                            &institutions[i].index, institutions[i].name, &institutions[i].capacity);
+        int fields =
+            sscanf(line2, "%d%*1[\t]%63[^\t\r\n]%*1[\t]%d", &institutions[i].index, institutions[i].name, &institutions[i].capacity);
         // Test print:
         if (fields != 3) {
             fprintf(stderr, "Could not read all fields for the institution\n");
