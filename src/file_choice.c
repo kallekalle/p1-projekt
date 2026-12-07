@@ -1,38 +1,23 @@
 #include "main_header.h"
 
-
-/*
-Vi skal bruge det her library: #include <dirent.h>
-noget a la det her...
-
-
-#include <dirent.h>
-
-int main(void) {
-    DIR *dir = opendir(".");
+FILE *file_choice(void) {
+    DIR *dir = opendir("children/.");
     struct dirent *entry;
 
     if (dir == NULL) {
         perror("Could not open directory");
-        return 1;
+        exit(EXIT_FAILURE);
     }
-
+    int count = -2;
     while ((entry = readdir(dir)) != NULL) {
-        printf("%s\n", entry->d_name);
+        char *extension = strrchr(entry->d_name, '.');
+        if (extension != NULL && strcmp(extension, ".tsv") == 0) {
+            printf("%d. %s\n", count, entry->d_name);
+        }
+        count++;
     }
-
     closedir(dir);
 
-    return 0;
-}
-
-.. og så printer den en liste over alle filer i en given mappe.
-
-*/
-
-
-
-FILE *file_choice(void) {
     int choice;
     FILE *input_file;
 

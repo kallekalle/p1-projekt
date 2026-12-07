@@ -16,6 +16,8 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <time.h>
+#include <dirent.h>
+#include <string.h>
 
 /* Struct for each child registered for allocation */
 typedef struct
