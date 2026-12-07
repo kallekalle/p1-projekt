@@ -85,5 +85,3 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
 
     fclose(f);
 }
-
-

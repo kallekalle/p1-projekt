@@ -1,17 +1,25 @@
 #include "main_header.h"
 
+#define MAX_FILES 50
+#define MAX_NAME 256
+
 FILE *file_choice(void) {
-    DIR *dir = opendir("children/.");
+    DIR *dir = opendir("children");
     struct dirent *entry;
+    char files[MAX_FILES][MAX_NAME];   // remembers the names we print
 
     if (dir == NULL) {
         perror("Could not open directory");
         exit(EXIT_FAILURE);
     }
+
+    printf("Select a dataset:\n");
     int count = 0;
-    while ((entry = readdir(dir)) != NULL) {
+    while ((entry = readdir(dir)) != NULL && count < MAX_FILES) {
         char *extension = strrchr(entry->d_name, '.');
         if (extension != NULL && strcmp(extension, ".tsv") == 0) {
+            strncpy(files[count], entry->d_name, MAX_NAME - 1);
+            files[count][MAX_NAME - 1] = '\0';
             count++;
             printf("%d. %s\n", count, entry->d_name);
         }
@@ -19,39 +27,19 @@ FILE *file_choice(void) {
     closedir(dir);
 
     int choice;
-    FILE *input_file;
-
-    // Prints the different options, and reads the user's input
-    printf("Select a dataset:\n");
-    printf("'1' for dataset no. 1\n");
-    printf("'2' for dataset no. 2\n");
-    printf("'3' for dataset no. 3\n");
-
-    scanf("%d", &choice);
-
-    // Switch-case that opens a specific file based on user input
-    switch (choice) {
-    case 1:
-        input_file = fopen("children.tsv", "r");
-        break;
-
-    case 2:
-        input_file = fopen("children/children1000.tsv", "r");
-        break;
-
-    case 3:
-        input_file = fopen("children/children3.tsv", "r");
-        break;
-
-    default:
+    if (scanf("%d", &choice) != 1 || choice < 1 || choice > count) {
         printf("Invalid dataset\n");
-        return 0;
+        return NULL;
     }
 
+    // Build "children/<name>" from the file the user picked
+    char path[MAX_NAME + 16];
+    snprintf(path, sizeof path, "children/%s", files[choice - 1]);
+
+    FILE *input_file = fopen(path, "r");
     if (input_file == NULL) {
-        printf("Error: Could not open file\n");
+        printf("Error: Could not open file %s\n", path);
         exit(EXIT_FAILURE);
     }
-
     return input_file;
 }
