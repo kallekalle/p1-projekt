@@ -21,6 +21,11 @@ int main(void) {
     int number_of_institutions = count_institutions(input_file_institutions);
     rewind(input_file_children);
     rewind(input_file_institutions);
+    //Check if amount of children or institutions exceed constant caps.
+    if (number_of_children > MAX_CHILDREN || number_of_institutions > MAX_INSTITUTIONS) {
+        printf("Stack overflow: dataset too large");
+        exit(EXIT_FAILURE);
+    }
 
     char header[1024]; // Checks if the headers are readable - exits with a failure if not.
     if (fgets(header, sizeof header, input_file_children) == NULL) {
