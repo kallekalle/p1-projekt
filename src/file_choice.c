@@ -8,13 +8,13 @@ FILE *file_choice(void) {
         perror("Could not open directory");
         exit(EXIT_FAILURE);
     }
-    int count = -2;
+    int count = 0;
     while ((entry = readdir(dir)) != NULL) {
         char *extension = strrchr(entry->d_name, '.');
         if (extension != NULL && strcmp(extension, ".tsv") == 0) {
+            count++;
             printf("%d. %s\n", count, entry->d_name);
         }
-        count++;
     }
     closedir(dir);
 
