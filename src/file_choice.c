@@ -6,7 +6,7 @@
 FILE *file_choice(void) {
     DIR *dir = opendir("children");
     struct dirent *entry;
-    char files[MAX_FILES][MAX_NAME];   // remembers the names we print
+    char files[MAX_FILES][MAX_NAME]; // remembers the names we print
 
     if (dir == NULL) {
         perror("Could not open directory");
