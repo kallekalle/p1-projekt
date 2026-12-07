@@ -1,6 +1,7 @@
 #include "main_header.h"
 
 void print_stats(child_t children[], institution_t institutions[], int number_of_children, int number_of_institutions) {
+    //Printing the average preference.
     FILE *f = fopen("round_results/statistics.txt", "w");
     if (f == NULL) {
         perror("Couldn't create file");
@@ -18,6 +19,7 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
     average /= assigned_count;
     fprintf(f, "%0.2lf \n", average);
 
+    //Printing the count and percentage of preferences in final assignment.
     int pref1_count = 0;
     int pref2_count = 0;
     int pref3_count = 0;
@@ -74,5 +76,14 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
 
     // TODO: How much capacity does each institution have left
 
+    fprintf(f,"\nCapacity left at each institution:\n");
+    for (int i = 0; i < number_of_institutions; i++) {
+        if (institutions[i].assigned_count != 0) {
+            fprintf(f,"%s: %d\n", institutions[i].name, institutions[i].capacity - institutions[i].assigned_count);
+        }
+    }
+
     fclose(f);
 }
+
+
