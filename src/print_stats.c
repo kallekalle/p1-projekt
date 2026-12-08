@@ -7,7 +7,7 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
         perror("Couldn't create file");
         return;
     }
-    fprintf(f,"Average preference of assigned institution: ");
+    fprintf(f,"Average preference of assigned institution:	");
     double average = 0;
     int assigned_count = 0;
     for (int i = 0; i < number_of_children; i++) {
@@ -59,15 +59,13 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
     double pref5_percent =pref5_count*100.0/number_of_children;
     double unassigned_percent = unassigned_count*100.0/number_of_children;
 
-
-
-    fprintf(f,"\nCount and percentages:\n");
-    fprintf(f,"First preference: %d, %.2lf%%\n"
-              "Second preference: %d, %.2lf%%\n"
-              "Third preference: %d, %.2lf%%\n"
-              "Fourth preference: %d, %.2lf%%\n"
-              "Fifth preference: %d, %.2lf%%\n"
-              "Unassigned: %d, %.2lf%%\n",
+    fprintf(f,"\n	Count	Percentage\n");
+    fprintf(f,"First preference	%d	%.2lf%%\n"
+              "Second preference	%d	%.2lf%%\n"
+              "Third preference	%d	%.2lf%%\n"
+              "Fourth preference	%d	%.2lf%%\n"
+              "Fifth preference	%d	%.2lf%%\n"
+              "Unassigned	%d	%.2lf%%\n",
               pref1_count, pref1_percent, pref2_count, pref2_percent,
               pref3_count, pref3_percent, pref4_count, pref4_percent,
               pref5_count, pref5_percent, unassigned_count, unassigned_percent);
