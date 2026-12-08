@@ -49,11 +49,13 @@ int main(void) {
     // Initiates the file reading with the selected child file and the institutions file, along with the children and institutions struct
     // and the given number of kids and institutions
     read_from_file(input_file_children, input_file_institutions, children, institutions, number_of_children, number_of_institutions);
-    //Check that all childrens preferences are valid
-    check_preferences(children, number_of_children, institutions, number_of_institutions);
 
     fclose(input_file_children);
     fclose(input_file_institutions);
+
+    //Check that all children's preferences are valid
+    check_preferences(children, number_of_children, institutions, number_of_institutions);
+
 
     point_system(institutions, number_of_institutions, children, number_of_children);
 
@@ -63,5 +65,7 @@ int main(void) {
 
     print_stats(children, institutions, number_of_children, number_of_institutions);
 
+
+    printf("children: %d\ninstitutions: %d", number_of_children, number_of_institutions);
     return 0;
 }

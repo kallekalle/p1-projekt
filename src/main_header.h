@@ -10,7 +10,7 @@
 #define MAX_PREFERENCES 5
 #define MAX_ID_PLUS_TWO 12
 #define MAX_CHILDREN 2000 // It needs to be loaded from the file.
-#define MAX_INSTITUTIONS 100
+#define MAX_INSTITUTIONS 200
 
 #include <stdlib.h>
 #include <stdio.h>
