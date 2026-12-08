@@ -13,7 +13,7 @@ int main(void) {
         exit(EXIT_FAILURE);
     }
 
-    // As soon as the user selects a children file, the timer starts
+    // Starts a timer, so we can calculate how long the algorithm takes to complete.
     clock_t start = clock();
 
     FILE *input_file_institutions = fopen("institutions.tsv", "r");
