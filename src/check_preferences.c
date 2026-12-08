@@ -1,0 +1,19 @@
+#include "main_header.h"
+
+void check_preferences(child_t children[], int number_of_children, institution_t institution[], int number_of_institutions) {
+    for (int i = 0; i < number_of_children; i++) {
+        for (int j = 0; j < MAX_PREFERENCES;j++ ) {
+            int found = 0;
+            for (int k = 0; k < number_of_institutions; k++) {
+            if (children[i].preferences[j] == institution[k].index) {
+                found = 1;
+                break;
+            }
+            }
+            if (found != 1) {
+                printf("Error in preferences of cpr:%010lld",children[i].cpr);
+                exit(EXIT_FAILURE);
+            }
+        }
+    }
+}

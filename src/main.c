@@ -18,8 +18,7 @@ int main(void) {
     if (input_file_institutions == NULL) { // Checking if input dataset was found
         fprintf(stderr, "Error: Invalid file choice\n");
         exit(EXIT_FAILURE);
-    }
-
+    }  
     // Calls the count functions with the selected input file to declare number_of_children and number_of_institutions.
     // When count_children is called, the entire file gets run-through, therefore we need to rewind it before reading from it.
     int number_of_children = count_children(input_file_children);
@@ -50,6 +49,8 @@ int main(void) {
     // Initiates the file reading with the selected child file and the institutions file, along with the children and institutions struct
     // and the given number of kids and institutions
     read_from_file(input_file_children, input_file_institutions, children, institutions, number_of_children, number_of_institutions);
+    //Check that all childrens preferences are valid
+    check_preferences(children, number_of_children, institutions, number_of_institutions);
 
     fclose(input_file_children);
     fclose(input_file_institutions);

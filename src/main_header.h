@@ -63,6 +63,7 @@ FILE *file_choice(void);
 int count_children(FILE *fc);
 int count_institutions(FILE *fi);
 void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children, int number_of_institutions);
+void check_preferences(child_t children[], int number_of_children, institution_t institution[], int number_of_institutions);
 //Function for assigning each child points at every institution.
 void point_system(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children);
 //Function for making every institution's ranked list of all their applicants.
