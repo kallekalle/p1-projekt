@@ -70,30 +70,26 @@ void print_stats(child_t children[], institution_t institutions[], int number_of
               pref3_count, pref3_percent, pref4_count, pref4_percent,
               pref5_count, pref5_percent, unassigned_count, unassigned_percent);
 
-    // TODO: Percentage of children print to file
-
-    // TODO: How much capacity does each institution have left
-
-    fprintf(f,"\nCapacity left at each institution that was applied to:\n");
-    fprintf(f, "Index	Name	Count\n");
+    fprintf(f,"\nRemaining capacity at each applied-to institution\n");
+    fprintf(f, "	Index	Name	Count\n");
     for (int i = 0; i < number_of_institutions; i++) {
         if (institutions[i].assigned_count != 0) {
-            fprintf(f,"%d	%s	%d\n",institutions[i].index, institutions[i].name, institutions[i].capacity - institutions[i].assigned_count);
+            fprintf(f,"	%d	%s	%d\n",institutions[i].index, institutions[i].name, institutions[i].capacity - institutions[i].assigned_count);
         }
     }
 
-    fprintf(f,"\nInstitutions that didn't get any assignments:\n");
-    fprintf(f, "Index	Name\n");
+    fprintf(f,"\nInstitutions that didn't get any assignments\n");
+    fprintf(f, "	Index	Name\n");
     for (int i = 0; i < number_of_institutions; i++) {
         if (institutions[i].assigned_count == 0) {
-            fprintf(f,"%d	%s\n",institutions[i].index, institutions[i].name);
+            fprintf(f,"	%d	%s\n",institutions[i].index, institutions[i].name);
         }
     }
 
-    fprintf(f,"\nNumber of applicants per institution:\n");
-    fprintf(f, "Index	Name	Count\n");
+    fprintf(f,"\nNumber of applicants per institution\n");
+    fprintf(f, "	Index	Name	Count\n");
     for (int i = 0; i < number_of_institutions; i++) {
-        fprintf(f,"%d	%s	%d\n",institutions[i].index, institutions[i].name, institutions[i].number_of_applicants);
+        fprintf(f,"	%d	%s	%d\n",institutions[i].index, institutions[i].name, institutions[i].number_of_applicants);
     }
 
     fclose(f);
