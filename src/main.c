@@ -6,7 +6,6 @@ int main(void) {
     // Deletes the previous round results
     system("rm -r round_results");
     mkdir("round_results", 0755); // 0755 gives read/write/execute perms.
-    mkdir("round_results/TSV-format", 0755);
 
     FILE *input_file_children = file_choice();
     if (input_file_children == NULL) { // Checking if input dataset was found

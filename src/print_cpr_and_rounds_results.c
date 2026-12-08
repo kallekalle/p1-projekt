@@ -2,7 +2,7 @@
 
 void print_rounds_results(institution_t institutions[], int number_of_institutions, int round_count) {
     char filename[50];
-    sprintf(filename, "round_results/TSV-format/round_%d_results.tsv", round_count);
+    sprintf(filename, "round_results/round_%d_results.tsv", round_count);
     FILE *f = fopen(filename, "w");
     if (f == NULL) {
         perror("Couldn't create file");
