@@ -1,12 +1,12 @@
 #include "main_header.h"
 
 int main(void) {
-    // srand skal seedes til et specifikt tal i endelig aflevering, grundet at kunne genskabe resultater.
-    srand(67); // Seeds the tiebreaker function - done in main to actually be random.
+    srand(67); // Uses a fixed seed so distribution outcomes are reproducable.
 
-    // Remove the round_results folder and remake it
+    // Deletes the previous round results
     system("rm -r round_results");
-    mkdir("round_results", 0755); // 0755 gives read/write/execute to the owner.
+    mkdir("round_results", 0755); // 0755 gives read/write/execute perms.
+    mkdir("round_results/TSV-format", 0755);
 
     FILE *input_file_children = file_choice();
     if (input_file_children == NULL) { // Checking if input dataset was found
@@ -19,7 +19,7 @@ int main(void) {
 
     FILE *input_file_institutions = fopen("institutions.tsv", "r");
     if (input_file_institutions == NULL) { // Checking if input dataset was found
-        fprintf(stderr, "Error: Invalid file choice\n");
+        fprintf(stderr, "Error: institutions.tsv is unreadable/does not exist\n");
         exit(EXIT_FAILURE);
     }  
     // Calls the count functions with the selected input file to declare number_of_children and number_of_institutions.
@@ -30,7 +30,7 @@ int main(void) {
     rewind(input_file_institutions);
     // Check if amount of children or institutions exceed constant caps.
     if (number_of_children > MAX_CHILDREN || number_of_institutions > MAX_INSTITUTIONS) {
-        printf("Stack overflow: dataset too large");
+        printf("Stack overflow: Dataset too large");
         exit(EXIT_FAILURE);
     }
 
