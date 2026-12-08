@@ -11,7 +11,7 @@ void check_preferences(child_t children[], int number_of_children, institution_t
             }
             }
             if (found != 1) {
-                printf("Error in preferences of cpr:%010lld",children[i].cpr);
+                printf("Error in preferences of child with CPR: %010lld\nInvalid preference index\n",children[i].cpr);
                 exit(EXIT_FAILURE);
             }
         }
