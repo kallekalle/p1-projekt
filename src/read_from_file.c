@@ -40,7 +40,7 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
 
     for (int i = 0; i < number_of_institutions; i++) {
         fgets(line2, sizeof line2, fi);
-
+        institutions[i].assigned_count = 0;
         int fields =
             sscanf(line2, "%d%*1[\t]%63[^\t\r\n]%*1[\t]%d", &institutions[i].index, institutions[i].name, &institutions[i].capacity);
         // Test print:
