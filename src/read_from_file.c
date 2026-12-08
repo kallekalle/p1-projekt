@@ -3,7 +3,6 @@
 void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children,
                     int number_of_institutions) {
     char line[1024];
-    char line2[1024];
     /* Checks if the next line in children.tsv is NULL - if it is,
      * it then prints an error message and exits.
      * When this if-statement is evaluated, the variable 'line' already
@@ -38,16 +37,16 @@ void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t instit
 
     for (int i = 0; i < number_of_institutions; i++) {
         do {
-            if (fgets(line2, sizeof line2, fi) == NULL) {
+            if (fgets(line, sizeof line, fi) == NULL) {
                 printf("Could not read next row in institutions.tsv\n");
                 exit(EXIT_FAILURE);
             }
-        } while (strcmp(line2, "\n") == 0 || strcmp(line2, "\r\n") == 0);
+        } while (strcmp(line, "\n") == 0 || strcmp(line, "\r\n") == 0);
 
         institutions[i].assigned_count = 0;
 
         int fields =
-            sscanf(line2, "%d%*1[\t]%63[^\t\r\n]%*1[\t]%d", &institutions[i].index, institutions[i].name, &institutions[i].capacity);
+            sscanf(line, "%d%*1[\t]%63[^\t\r\n]%*1[\t]%d", &institutions[i].index, institutions[i].name, &institutions[i].capacity);
 
         if (fields != 3) {
             fprintf(stderr, "Could not read all fields for the institution\n");

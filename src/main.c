@@ -56,7 +56,6 @@ int main(void) {
     //Check that all children's preferences are valid
     check_preferences(children, number_of_children, institutions, number_of_institutions);
 
-
     point_system(institutions, number_of_institutions, children, number_of_children);
 
     institution_list_child(institutions, number_of_institutions, number_of_children);
@@ -65,7 +64,6 @@ int main(void) {
 
     print_stats(children, institutions, number_of_children, number_of_institutions);
 
-
-    printf("children: %d\ninstitutions: %d", number_of_children, number_of_institutions);
+    
     return 0;
 }
