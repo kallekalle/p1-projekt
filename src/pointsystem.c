@@ -37,36 +37,32 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
         i++;
     }
 }
-// Denne funktion skal til eksamen og projektskrivning gerne bruge afleveringsdato i stedet for dags dato
-// grundet vi gerne vil kunne genskabe præcise resultater, og derved samme point.
-//  Function to calculate number of days since application date
-int number_of_days(int date) {
-    time_t now = time(NULL); // Getting the current time
-    // char date_string[11];     // Creating a char to hold the time
-    // Added the localtime(&now) directly to the struct
-    struct tm app_date = *localtime(&now); // Creating a time struct for the date
-    // int day, month, year;
-    // sscanf(date_string, "%2d%2d%4d", &day, &month, &year);
-    /* The application date made into
-   a day a month and a year*/
 
-    // Replaced date string sscanf with three seperate variables
+// TODO: Brug eksamensdato i stedet for dags dato, så resultater kan genskabes
+int number_of_days(int date) {
+    time_t now = time(NULL); // Gets the current time
+    // *localtime(&now) converts the time to a struct tm, which contains years, months, days, etc etc.
+    struct tm app_date = *localtime(&now);
+    // and copies the entire struct to app_date...
+
+    // Extract the date from DDMMYYYY-format.. fx 06042024 % 10000 = 2024
     int year = date % 10000;
     int month = (date / 10000) % 100;
     int day = date / 1000000;
 
-    // time_t rawTime;
-    // time(&rawTime);
-    // app_date = *localtime(&now); // We convert it into our localtime
+    // Inputs the date into the struct
     app_date.tm_year = year - 1900;
     app_date.tm_mon = month - 1;
     app_date.tm_mday = day;
-    app_date.tm_isdst = -1;
-    // We convert it into the time since 1900 to match with unix
+    app_date.tm_isdst = -1; // Let mktime determine daylight saving time.
 
-    time_t the_app_date = mktime(&app_date); // Converted into unix seconds
+    // mktime converts the filled struct tm back to a time_t
+    time_t the_app_date = mktime(&app_date);
+    // these two timestamps in the same format can therefore be subtracted from each other
+    time_t diff = now - the_app_date;
 
-    time_t diff = now - the_app_date; // The difference between the day today, and the application date is found
 
-    return diff / 86400; // Unix seconds are converted into days, and returned as an int of days since app.
+    // There are 86400 seconds in 24 hours. int division removes the decimals,
+    // so this returns the number of entire days.
+    return diff / 86400;
 }
