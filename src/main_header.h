@@ -18,6 +18,8 @@
 #include <time.h>
 #include <dirent.h>
 #include <string.h>
+#include <unistd.h>
+#include <sys/stat.h>
 
 /* Struct for each child registered for allocation */
 typedef struct

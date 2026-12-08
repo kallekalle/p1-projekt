@@ -1,17 +1,22 @@
 #include "main_header.h"
 
 int main(void) {
-    //srand skal seedes til et specifikt tal i endelig aflevering, grundet at kunne genskabe resultater.
-    srand(time(NULL)); // Seeds the tiebreaker function - done in main to actually be random.
+    // srand skal seedes til et specifikt tal i endelig aflevering, grundet at kunne genskabe resultater.
+    srand(67); // Seeds the tiebreaker function - done in main to actually be random.
+
+    // Remove the round_results folder and remake it
+    system("rm -r round_results");
+    mkdir("round_results", 0755); // 0755 gives read/write/execute to the owner.
 
     FILE *input_file_children = file_choice();
-    if (input_file_children == NULL) { //Checking if input dataset was found
-        fprintf(stderr,"Error: Invalid file choice\n");
+    if (input_file_children == NULL) { // Checking if input dataset was found
+        fprintf(stderr, "Error: Invalid file choice\n");
         exit(EXIT_FAILURE);
     }
+
     FILE *input_file_institutions = fopen("institutions.tsv", "r");
-    if (input_file_institutions == NULL) { //Checking if input dataset was found
-        fprintf(stderr,"Error: Invalid file choice\n");
+    if (input_file_institutions == NULL) { // Checking if input dataset was found
+        fprintf(stderr, "Error: Invalid file choice\n");
         exit(EXIT_FAILURE);
     }
 
@@ -21,7 +26,7 @@ int main(void) {
     int number_of_institutions = count_institutions(input_file_institutions);
     rewind(input_file_children);
     rewind(input_file_institutions);
-    //Check if amount of children or institutions exceed constant caps.
+    // Check if amount of children or institutions exceed constant caps.
     if (number_of_children > MAX_CHILDREN || number_of_institutions > MAX_INSTITUTIONS) {
         printf("Stack overflow: dataset too large");
         exit(EXIT_FAILURE);
@@ -38,7 +43,7 @@ int main(void) {
         fclose(input_file_institutions);
         return EXIT_FAILURE;
     }
-    //Skal størrelsen på arrays eventuelt ændres til number_of variablerne?
+    // Skal størrelsen på arrays eventuelt ændres til number_of variablerne?
     static child_t children[MAX_CHILDREN];
     static institution_t institutions[MAX_INSTITUTIONS];
 
