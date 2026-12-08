@@ -1,5 +1,6 @@
 #include "main_header.h"
 
+// Counts the number of children in a given dataset.
 int count_children(FILE *fc) {
     char line[1024];
     int count = 0;

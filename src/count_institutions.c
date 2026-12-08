@@ -1,5 +1,6 @@
 #include "main_header.h"
 
+// Counts the number of institutions in a given dataset.
 int count_institutions(FILE *fi) {
     char line[1024];
     int count = 0;

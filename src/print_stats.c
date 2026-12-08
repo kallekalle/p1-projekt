@@ -1,5 +1,6 @@
 #include "main_header.h"
 
+// Prints child distribution statistics to a .tsv-file. 
 void print_stats(child_t children[], institution_t institutions[], int number_of_children, int number_of_institutions) {
     //Printing the average preference.
     FILE *f = fopen("round_results/statistics.tsv", "w");

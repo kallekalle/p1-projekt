@@ -1,10 +1,9 @@
 #include "main_header.h"
 
 /*
-This function checks whether or not a child's preferences actually are valid indexes in the institutions list
+Checks whether or not a child's preferences actually are valid indexes in the institutions list
 If not, it exits with an error message.
 */
-
 void check_preferences(child_t children[], int number_of_children, institution_t institution[], int number_of_institutions) {
     for (int i = 0; i < number_of_children; i++) {
         for (int j = 0; j < MAX_PREFERENCES;j++ ) {

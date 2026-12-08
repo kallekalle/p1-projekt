@@ -1,6 +1,6 @@
 #include "main_header.h"
 
-
+// Picks a random winner between two children, if they are tied in points.
 bool tiebreaker(child_assigned_t *child1, child_assigned_t *child2) {
     if (child1->tiebreaker_value < child2->tiebreaker_value) {
         return 0;

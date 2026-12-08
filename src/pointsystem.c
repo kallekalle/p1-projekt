@@ -1,5 +1,9 @@
 #include "main_header.h"
+
+// Calculates number of days between child application date and exam date.
 int number_of_days(int date);
+
+// Assigns each child points at every institution.
 void point_system(institution_t institutions[], int number_of_institutions, child_t child[], int number_of_children) {
     number_of_days(child[0].application_date);
     // For each institution we need to make a list of students

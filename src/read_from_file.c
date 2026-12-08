@@ -1,5 +1,6 @@
 #include "main_header.h"
 
+// Scans the children and institutions from files into structs.
 void read_from_file(FILE *fc, FILE *fi, child_t children[], institution_t institutions[], int number_of_children,
                     int number_of_institutions) {
     char line[1024];
