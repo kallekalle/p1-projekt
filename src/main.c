@@ -14,6 +14,9 @@ int main(void) {
         exit(EXIT_FAILURE);
     }
 
+    // As soon as the user selects a children file, the timer starts
+    clock_t start = clock();
+
     FILE *input_file_institutions = fopen("institutions.tsv", "r");
     if (input_file_institutions == NULL) { // Checking if input dataset was found
         fprintf(stderr, "Error: Invalid file choice\n");
@@ -64,6 +67,11 @@ int main(void) {
 
     print_stats(children, institutions, number_of_children, number_of_institutions);
 
-    
+    // Stops the timer and calculates the time spent
+    clock_t end = clock();
+    double time_spent = (double)(end - start) / CLOCKS_PER_SEC;
+
+    printf("\n\n\nChild assignment finished in %.5f seconds!\nCheck the \033[4mround_results\033[0m folder\n\n", time_spent);
+
     return 0;
 }

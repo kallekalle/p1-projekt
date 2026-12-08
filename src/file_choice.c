@@ -13,7 +13,7 @@ FILE *file_choice(void) {
         exit(EXIT_FAILURE);
     }
 
-    printf("Select a dataset:\n");
+    printf("\nSelect a dataset:\n\n");
     int count = 0;
     while ((entry = readdir(dir)) != NULL && count < MAX_FILES) {
         char *extension = strrchr(entry->d_name, '.');
@@ -27,6 +27,7 @@ FILE *file_choice(void) {
     closedir(dir);
 
     int choice;
+    printf("\nNumber on the list: ");
     if (scanf("%d", &choice) != 1 || choice < 1 || choice > count) {
         printf("Invalid dataset\n");
         return NULL;
