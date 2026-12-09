@@ -42,7 +42,11 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
     }
 }
 
-// TODO: Brug eksamensdato i stedet for dags dato, så resultater kan genskabes
+/* TODO:
+1. Brug eksamensdato i stedet for dags dato, så resultater kan genskabes
+2. Et normalt døgn består af 86400 sekunder, men ved skift til sommertid er det kun 82.800
+   og skift til vintertid er 90.000. Dette skal tages højde for (Michals 7. bemærkning i hans git issue)
+*/
 int number_of_days(int date) {
     time_t now = time(NULL); // Gets the current time
     // *localtime(&now) converts the time to a struct tm, which contains years, months, days, etc etc.
