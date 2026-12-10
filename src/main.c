@@ -65,7 +65,7 @@ int main(void) {
     clock_t end = clock();
     double time_spent = (double)(end - start) / CLOCKS_PER_SEC;
 
+    
     printf("\n\n\nChild assignment finished in %.5f seconds!\nCheck the \033[4mround_results\033[0m folder\n\n", time_spent);
-
     return 0;
 }

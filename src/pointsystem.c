@@ -49,7 +49,7 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
 */
 int number_of_days(int date) {
     time_t now = time(NULL); // Gets the current time
-    // *localtime(&now) converts the time to a struct tm, which contains years, months, days, etc etc.
+    // *localtime(&now) converts the time to a time struct (struct tm), which contains years, months, days, etc etc.
     struct tm app_date = *localtime(&now);
     // and copies the entire struct to app_date...
 
