@@ -17,7 +17,7 @@ FILE *file_choice(void) {
     int count = 0;
     while ((entry = readdir(dir)) != NULL && count < MAX_FILES) {
         char *extension = strrchr(entry->d_name, '.');
-        if (extension != NULL && strcmp(extension, ".tsv") == 0) {
+        if (extension != NULL && strcmp(extension, ".tsv") == 0) { // Order is important here: if extension == NULL, then strcmp never gets evaluated (due to short-circuit evaluation in C)
             strncpy(files[count], entry->d_name, MAX_NAME - 1);
             files[count][MAX_NAME - 1] = '\0';
             count++;
