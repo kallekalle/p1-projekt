@@ -11,6 +11,7 @@ void accept_or_reject (child_t children[], int number_of_children, child_t *prop
             // Loop continues until child is found (Note: changed from i == 0 to i >= 0, so the loop actually starts)
             if (institution->ranking[i].cpr == prop_child->cpr) {
                 institution->ranking[i].is_assigned = true;
+                break;
             }
         }
         // If current capacity is 0, the proposing child is compared to the lowest ranked child currently assigned to the institution
@@ -21,6 +22,7 @@ void accept_or_reject (child_t children[], int number_of_children, child_t *prop
             // loop continues until child is found
             if (institution->ranking[i].cpr == prop_child->cpr) {
                 institution->ranking[i].is_assigned = true;
+                break;
                 //Assigned count of the institution does not go up in this case, since the spot is swapped
             }
         }
