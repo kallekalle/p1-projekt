@@ -79,7 +79,7 @@ void institution_list_child(institution_t institutions[], int number_of_institut
 //Functions for deferred acceptance algorithm //Måske disse i stedet skal have prototype indeni "deferred_acceptance"?
 
 void deferred_acceptance(child_t children[], int number_of_children, institution_t institutions[], int number_of_institutions);
-bool all_assigned(child_t child[], institution_t institutions[], int number_of_children, int number_of_institutions);
+bool all_assigned(child_t child[], int number_of_children);
 void accept_or_reject (child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
 bool versus_lowest_rank(child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
 bool tiebreaker(child_assigned_t *child1, child_assigned_t *child2);
