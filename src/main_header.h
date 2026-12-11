@@ -14,14 +14,15 @@ along with most instrumental #define-macros.
 #define MAX_CHILDREN 200000
 #define MAX_INSTITUTIONS 200
 
-#include <stdlib.h>
-#include <stdio.h>
-#include <stdbool.h>
-#include <time.h>
-#include <dirent.h>
-#include <string.h>
-#include <unistd.h>
-#include <sys/stat.h>
+#include <stdlib.h> //exit, rand..
+#include <stdio.h> //fgets, sscanf, fprintf..
+#include <stdbool.h> // bool variable
+#include <time.h> //option for complete randomness, number_of_days
+#include <math.h> // lround in number_of_days
+#include <dirent.h> // list files in children/
+#include <string.h> // strcmp, strncpy..
+#include <unistd.h> // Note: tror ikke denne bruges
+#include <sys/stat.h> //mkdir
 
 typedef struct {
     char name[MAX_NAME_LENGTH];
@@ -79,7 +80,7 @@ void institution_list_child(institution_t institutions[], int number_of_institut
 //Functions for deferred acceptance algorithm //Måske disse i stedet skal have prototype indeni "deferred_acceptance"?
 
 void deferred_acceptance(child_t children[], int number_of_children, institution_t institutions[], int number_of_institutions);
-bool all_assigned(child_t child[], institution_t institutions[], int number_of_children, int number_of_institutions);
+bool all_assigned(child_t child[], int number_of_children);
 void accept_or_reject (child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
 bool versus_lowest_rank(child_t children[], int number_of_children, child_t *prop_child, institution_t *institution);
 bool tiebreaker(child_assigned_t *child1, child_assigned_t *child2);
