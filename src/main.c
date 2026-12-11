@@ -59,10 +59,9 @@ int main(void) {
         fclose(input_file_institutions);
         return EXIT_FAILURE;
     }
-
+    //Memory allocation to the arrays of children and institutions
     child_t *children = calloc(number_of_children, sizeof(child_t));
-    institution_t *institutions =
-        calloc(number_of_institutions, sizeof(institution_t));
+    institution_t *institutions = calloc(number_of_institutions, sizeof(institution_t));
     if (children == NULL || institutions == NULL) {
         fprintf(stderr, "Error: Not enough memory\n");
         exit(EXIT_FAILURE);
