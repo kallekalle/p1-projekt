@@ -18,6 +18,7 @@ along with most instrumental #define-macros.
 #include <stdio.h> //fgets, sscanf, fprintf..
 #include <stdbool.h> // bool variable
 #include <time.h> //option for complete randomness, number_of_days
+#include <math.h> // lround in number_of_days
 #include <dirent.h> // list files in children/
 #include <string.h> // strcmp, strncpy..
 #include <unistd.h> // Note: tror ikke denne bruges

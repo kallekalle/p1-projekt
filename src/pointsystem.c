@@ -42,35 +42,33 @@ void point_system(institution_t institutions[], int number_of_institutions, chil
     }
 }
 
-/* TODO:
-1. Brug eksamensdato i stedet for dags dato, så resultater kan genskabes
-2. Et normalt døgn består af 86400 sekunder, men ved skift til sommertid er det kun 82.800
-   og skift til vintertid er 90.000. Dette skal tages højde for (Michals 7. bemærkning i hans git issue)
-*/
 int number_of_days(int date) {
-    time_t now = time(NULL); // Gets the current time
-    // *localtime(&now) converts the time to a time struct (struct tm), which contains years, months, days, etc etc.
-    struct tm app_date = *localtime(&now);
-    // and copies the entire struct to app_date...
+    struct tm exam_date = {
+        .tm_year = 2026 - 1900, // tm.year is years since 1900, therefore -1900
+        .tm_mon = 12 - 1, // -1 because .tm_mon is zero-indexed
+        .tm_mday = 22,
+        .tm_isdst = -1 // Let mktime determine daylight saving time.
+    };
 
-    // Extract the date from DDMMYYYY-format.. fx 06042024 % 10000 = 2024
-    int year = date % 10000;
-    int month = (date / 10000) % 100;
-    int day = date / 1000000;
-
-    // Inputs the date into the struct
-    app_date.tm_year = year - 1900;
-    app_date.tm_mon = month - 1;
-    app_date.tm_mday = day;
-    app_date.tm_isdst = -1; // Let mktime determine daylight saving time.
+    struct tm app_date = {
+        // Uses modulo to extract the years, months, days etc.. fx 06042024 % 10000 = 2024
+        .tm_year = date % 10000 - 1900,
+        .tm_mon = (date / 10000) % 100 - 1,
+        .tm_mday = date / 1000000,
+        .tm_isdst = -1
+    };
 
     // mktime converts the filled struct tm back to a time_t
-    time_t the_app_date = mktime(&app_date);
-    // these two timestamps in the same format can therefore be subtracted from each other
-    time_t diff = now - the_app_date;
+    time_t start = mktime(&app_date);
+    time_t end = mktime(&exam_date);
 
-
-    // There are 86400 seconds in 24 hours. int division removes the decimals,
-    // so this returns the number of entire days.
-    return diff / 86400;
+    /*
+    lround rounds a decimal up to the nearest integer,
+    mktime figures out whether or not DST is true,
+    difftime gives the number of seconds between the two timestamps
+    This is divided by the number of seconds in 24 hours
+    If one of the dates happens to be on a DST switch date, then difftime returns a decimal,
+    which gets rounded up..
+    */
+    return (int)lround(difftime(end, start) / 86400.0);
 }
