@@ -1,11 +1,19 @@
 #include "main_header.h"
+#ifdef _WIN32
+#include <direct.h>
+#endif
 
 int main(void) {
     srand(67); // Uses a fixed seed so distribution outcomes are reproducable.
 
     // Deletes the previous round results. 0755 gives read/write/execute perms.
+    #ifdef _WIN32
+    system("rmdir /s /q round_results");
+    _mkdir("round_results");
+#else
     system("rm -r round_results");
     mkdir("round_results", 0755);
+#endif
 
     FILE *input_file_children = file_choice();
     if (input_file_children == NULL) { // Checking if input dataset was found
