@@ -14,7 +14,7 @@ printf("\nBeginning comparrisons:");
     FILE *premade_results = fopen("AIsort.tsv", "r");
     DIR *dir = opendir("round_results");
     if (dir == NULL) {
-        perror("Could not open folder"); // Print an error message
+        perror("Could not open folder");
     }
     char name_of_file[1024];
     snprintf(name_of_file, sizeof(name_of_file),"round_results/round_%d_results.tsv", rounds);
@@ -60,33 +60,28 @@ printf("\nBeginning comparrisons:");
 
 
 int countFiles(const char *folderPath) {
-
-    // Open the folder specified by folderPath
     DIR *dir = opendir(folderPath);
-
-    // Check whether the folder was successfully opened
     if (dir == NULL) {
-        perror("Could not open folder"); // Print an error message
-        return -1;                       // Return -1 to indicate an error
+        perror("Could not open folder");
+        return -1;
     }
 
     struct dirent *entry; // Pointer to store information about each folder entry
-    int count = 0;        // Initialize the counter to 0
-
+    int count = 0;
     // Read the folder entries one by one until there are no more entries
     while ((entry = readdir(dir)) != NULL) {
 
-        // Ignore the current directory (.) and parent directory (..)
+        // Ignore the current directory and parent directory
         if (entry->d_name[0] == '.' &&
             (entry->d_name[1] == '\0' ||
              (entry->d_name[1] == '.' && entry->d_name[2] == '\0'))) {
-            continue; // Skip this entry and continue to the next one
+            continue; // Skip this entry
              }
 
-        count++; // Increment the counter for every other entry
+        count++;
     }
 
-    closedir(dir); // Close the folder after finishing reading it
+    closedir(dir);
 
-    return count; // Return the total number of entries found
+    return count;
 }
