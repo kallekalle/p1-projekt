@@ -15,4 +15,6 @@ add_executable(main main.c
         print_unassigned.c
         print_stats.c
         check_preferences.c
+        testing.c
+        testing.c
 )
