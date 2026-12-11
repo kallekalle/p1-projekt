@@ -14,14 +14,14 @@ along with most instrumental #define-macros.
 #define MAX_CHILDREN 200000
 #define MAX_INSTITUTIONS 200
 
-#include <stdlib.h>
-#include <stdio.h>
-#include <stdbool.h>
-#include <time.h>
-#include <dirent.h>
-#include <string.h>
-#include <unistd.h>
-#include <sys/stat.h>
+#include <stdlib.h> //exit, rand..
+#include <stdio.h> //fgets, sscanf, fprintf..
+#include <stdbool.h> // bool variable
+#include <time.h> //option for complete randomness, number_of_days
+#include <dirent.h> // list files in children/
+#include <string.h> // strcmp, strncpy..
+#include <unistd.h> // Note: tror ikke denne bruges
+#include <sys/stat.h> //mkdir
 
 typedef struct {
     char name[MAX_NAME_LENGTH];
