@@ -91,7 +91,7 @@ bool tiebreaker(child_assigned_t *child1, child_assigned_t *child2);
 void print_rounds_results(institution_t institutions[], int number_of_institutions, int round_count);
 void print_unassigned(child_t children[], int number_of_children);
 void print_stats(child_t children[], institution_t institutions[], int number_of_children, int number_of_institutions);
-
+void testing();
 
 
 #endif // P1_PROJEKT_HEADERFILE_H

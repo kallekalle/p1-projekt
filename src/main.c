@@ -94,6 +94,8 @@ int main(void) {
            "\033[4mround_results\033[0m folder\n\n",
            time_spent);
 
+    testing();
+
     free(children);
     free(institutions);
     return 0;
