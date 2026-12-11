@@ -67,5 +67,7 @@ int main(void) {
 
     printf("\n\n\nChild assignment finished in %.5f seconds!\nCheck the \033[4mround_results\033[0m folder\n\n", time_spent);
 
+    testing();
+
     return 0;
 }
