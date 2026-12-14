@@ -29,6 +29,7 @@ printf("\nBeginning comparrisons:");
     }
 
     int line_number = 1;
+    int faults = 0;
     while (1) {
         char *result1 = fgets(line1, sizeof(line1), premade_results);
         char *result2 = fgets(line2, sizeof(line2), final_results);
@@ -38,23 +39,14 @@ printf("\nBeginning comparrisons:");
         {
             printf("Files have different lengths at line %d\n",
                    line_number);
+            faults += 1;
             break;
-        }
-        if (strcmp(line1, line2) != 0) {
-            printf("Difference at line %d:\n", line_number);
-            printf("File 1: %s", line1);
-            printf("File 2: %s", line2);
-            printf("\n");
-        }
-        if (strcmp(line1, line2) == 0) {
-            printf("Line %d is the same:\n", line_number);
-            printf("File 1: %sFile 2: %s", line1, line2);
-            printf("\n");
         }
         line_number++;
     }
     fclose(premade_results);
     fclose(final_results);
+    printf("\n%d Errors", faults);
     printf("\nTesting ended");
 }
 
