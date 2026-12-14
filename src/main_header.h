@@ -24,6 +24,8 @@ along with most instrumental #define-macros.
 #include <unistd.h> // Note: tror ikke denne bruges
 #include <sys/stat.h> //mkdir
 
+extern bool run_tests; // Used to make dataset option 7 in file choice
+
 typedef struct {
     char name[MAX_NAME_LENGTH];
     long long cpr; // Can be stored as an integer because it is never used outside cases where %010 solves missing 0's in front

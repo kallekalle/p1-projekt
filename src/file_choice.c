@@ -3,6 +3,8 @@
 #define MAX_FILES 50
 #define MAX_NAME 256
 
+bool run_tests = false;
+
 FILE *file_choice(void) {
     DIR *dir = opendir("children");
     struct dirent *entry;
@@ -24,13 +26,20 @@ FILE *file_choice(void) {
             printf("%d. %s\n", count, entry->d_name);
         }
     }
+    printf("%d. Testing using file 1\n", count+1);
     closedir(dir);
 
     int choice;
     printf("\nNumber on the list: ");
-    if (scanf("%d", &choice) != 1 || choice < 1 || choice > count) {
+    if (scanf("%d", &choice) != 1 || choice < 1 || choice > count +1) {
         printf("Invalid dataset\n");
         return NULL;
+    }
+
+    // Option 7: Same file as option 1, but enable testing
+    if (choice == count + 1) {
+        run_tests = 1;
+        choice = 1;
     }
 
     // Build "children/<name>" from the file the user picked

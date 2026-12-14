@@ -46,7 +46,7 @@ printf("\nBeginning comparrisons:");
     }
     fclose(premade_results);
     fclose(final_results);
-    printf("\n%d Errors", faults);
+    printf("\n%d Errors in data comparison", faults);
     printf("\nTesting ended");
 }
 
