@@ -10,14 +10,6 @@ The program requires a C11 compiler and Cmake 3.14+. The working directory must 
 
 It comes preloaded with synthetic children datasets, along with one adapted institution dataset, however the program supports any tsv-files that fulfill the following formatting:
 
-#### Children datasets
-
-
-#### Institution datasets
-
-
-
-
 
 ## Input
 Both files are tab separated with an obligatory header row:
