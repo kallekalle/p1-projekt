@@ -1,11 +1,11 @@
 # P1 Project: Fair Matching
 This program assigns children to daycare institutions through child-proposing deferred acceptance. Institutions rank applicants by points.
 
-<img width="456" height="800" alt="Recording2026-12-15at13 29 52-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/2a2c6a08-0792-4499-8957-95e3c62768f7" />
+<img width="450" alt="Recording2026-12-15at13 42 07-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/b2dd274f-be82-4db1-9302-ebf8278ac58a" />
 
-<img width="800" height="558" alt="Recording2026-12-15at13 42 07-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/b2dd274f-be82-4db1-9302-ebf8278ac58a" />
+<img width="179" alt="Recording2026-12-15at13 29 52-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/2a2c6a08-0792-4499-8957-95e3c62768f7" />
 
-<img width="281" height="439" alt="Screenshot 2026-12-15 at 13 43 02" src="https://github.com/user-attachments/assets/18501a25-32a1-484d-b276-ca222737e6ca" />
+<img width="200" alt="Screenshot 2026-12-15 at 13 43 02" src="https://github.com/user-attachments/assets/18501a25-32a1-484d-b276-ca222737e6ca" />
 
 
 ## Build and run 
