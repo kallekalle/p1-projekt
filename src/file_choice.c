@@ -10,12 +10,11 @@ FILE *file_choice(void) {
     DIR *dir = opendir("children");
     struct dirent *entry;
     char files[MAX_FILES][MAX_NAME];
-    // Error check
-    if (dir == NULL) {
+    if (dir == NULL) {// Error check
         perror("Could not open directory");
         exit(EXIT_FAILURE);
     }
-    // Print guide and
+    // Print guide
     printf("\nSelect a dataset:\n\n");
     int count = 0;
     while ((entry = readdir(dir)) != NULL && count < MAX_FILES) {
